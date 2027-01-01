@@ -5,7 +5,7 @@ export const site = {
     'Visual and product designer at OpusClip in San Francisco. Products, websites and 3D.',
 
   headline:
-    'Anna Kuzmina designs products, builds their websites and models the odd airplane in 3D.',
+    'Anna Kuzmina designs, builds, visualizes digital products and models the odd airplane in 3D.',
 
   bio: 'I’m a visual and product designer at OpusClip in San Francisco. Before design, I spent seven years in marketing at Air France KLM.',
 
