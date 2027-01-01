@@ -1,0 +1,86 @@
+---
+// Фраза обо мне. При наведении на имя (или по тапу) сразу после него появляется аватарка.
+import { Image } from 'astro:assets';
+import avatar from '../images/avatar.jpg';
+const { name, phrase } = Astro.props;
+const nameWords = name.split(' ');
+---
+<h1>
+  <span class="name">{nameWords.map((w, i) => <Fragment>{i > 0 && ' '}<span class="word">{w}{i === nameWords.length - 1 && <span class="pop"><Image src={avatar} alt="" width={96} height={96} loading="eager" /></span>}</span></Fragment>)}</span>{' '}
+  {phrase.split(' ').map((w) => <Fragment><span class="word">{w}</span>{' '}</Fragment>)}
+</h1>
+
+<style>
+  h1 {
+    --pop: 48px;
+    max-width: 800px; margin: 0; text-wrap: balance;
+    font-size: 36px; line-height: 48px; font-weight: 400; letter-spacing: -0.015em;
+  }
+  h1 :global(.line) { display: block; white-space: nowrap; }
+  .word { display: inline-block; }
+  .name { cursor: default; }
+  .pop {
+    display: inline-block; position: relative; vertical-align: top;
+    width: 0; height: 48px;
+    transition: width 360ms cubic-bezier(0.2, 1, 0.3, 1);
+  }
+  .pop img {
+    position: absolute; left: 10px; top: 2px; width: 44px; height: 44px; max-width: none;
+    border-radius: 12px; opacity: 0; transform: rotate(-16deg) scale(0.3); transform-origin: 0 60%;
+    transition: opacity 140ms, transform 220ms;
+  }
+  .open .pop { width: calc(var(--pop) + 6px); }
+  .open .pop img {
+    opacity: 1; transform: none;
+    transition: opacity 100ms, transform 460ms cubic-bezier(0.2, 1.5, 0.35, 1);
+  }
+  @media (max-width: 800px) {
+    h1 { --pop: 40px; font-size: 30px; line-height: 40px; }
+    .pop { height: 40px; }
+    .pop img { left: 8px; width: 36px; height: 36px; border-radius: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pop, .pop img, .open .pop img { transition: none; } }
+</style>
+
+<script>
+  const h1 = document.querySelector('h1')!;
+  const name = h1.querySelector<HTMLElement>('.name')!;
+  const tail = name.textContent!.trim().split(' ').length;
+  const words = [...h1.querySelectorAll<HTMLElement>('.word')];
+
+  // Строки фиксируем заранее, чтобы фраза не перепрыгивала, когда появляется аватарка.
+  function layout() {
+    h1.classList.remove('open');
+    h1.replaceChildren(...words.flatMap((w) => [w, document.createTextNode(' ')]));
+    h1.style.paddingRight = getComputedStyle(h1).getPropertyValue('--pop');
+    const rows: HTMLElement[][] = [];
+    let top = -Infinity;
+    for (const w of words) {
+      if (Math.abs(w.offsetTop - top) > 8) { rows.push([]); top = w.offsetTop; }
+      rows[rows.length - 1].push(w);
+    }
+    h1.style.paddingRight = '';
+    h1.replaceChildren(...rows.map((row) => {
+      const line = document.createElement('span');
+      line.className = 'line';
+      row.forEach((w) => line.append(w, ' '));
+      return line;
+    }));
+  }
+
+  document.fonts.ready.then(() => {
+    layout();
+    let width = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; layout(); } });
+  });
+
+  const nameWords = words.slice(0, tail);
+  let timer = 0;
+  const open = () => { clearTimeout(timer); h1.classList.add('open'); };
+  const close = (delay: number) => { clearTimeout(timer); timer = window.setTimeout(() => h1.classList.remove('open'), delay); };
+  nameWords.forEach((w) => {
+    w.style.cursor = 'default';
+    w.addEventListener('pointerenter', open);
+    w.addEventListener('pointerleave', (e) => close(e.pointerType === 'mouse' ? 160 : 1600));
+  });
+</script>

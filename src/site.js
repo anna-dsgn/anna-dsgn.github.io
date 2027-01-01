@@ -4,9 +4,9 @@ export const site = {
   title: 'Anna Kuzmina, product and visual designer',
   description: 'Product and visual designer in San Francisco.',
 
+  // Имя стоит первым: при наведении на него появляется аватарка.
   name: 'Anna Kuzmina',
-  // Временная нейтральная строка, пока не придумали настоящий питч.
-  role: 'Product and visual designer in San Francisco',
+  phrase: 'designs, builds and visualizes digital products, and models the odd airplane in 3D.',
 
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ana-kuzmina-ux/' },
@@ -16,7 +16,6 @@ export const site = {
 
   work: {
     title: 'Selected work',
-    subtitle: 'Older projects, new ones are on their way',
     items: [
       {
         title: 'Design system',
@@ -47,21 +46,32 @@ export const site = {
 
   experiments: {
     title: 'Visual experiments',
-    subtitle: 'For work and for the joy of it',
-    // wide: true растягивает картинку на две колонки
+    subtitle: 'Cinema 4D, for work and for fun, 2023–2025',
+    // shape: tall занимает два ряда, wide занимает половину ширины, big и то и другое
     items: [
-      { title: 'The Netherlands', year: 2023, image: 'netherlands', wide: true, href: 'https://www.behance.net/gallery/187515981/The-Netherlands-poster' },
-      { title: 'Cat and yarn', year: 2025, image: 'cat' },
+      { title: 'Bank card', image: 'bank-card', shape: 'tall' },
+      { title: 'Cat and yarn', image: 'cat' },
       { title: 'Success', image: 'success' },
-      { title: 'Room', image: 'room', href: 'https://www.behance.net/gallery/184521745/3D-isometric-room' },
-      { title: 'Cocktail', year: 2025, image: 'glass' },
-      { title: 'Travel card', year: 2025, image: 'travel' },
-      { title: 'Strange flowers', year: 2025, image: 'flowers' },
-      { title: 'Coins', year: 2025, image: 'coins' },
-      { title: 'AppsFlyer identity', year: 2025, image: 'appsflyer', href: 'https://www.behance.net/gallery/232850131/Appsflyer-brand-identity-AI' },
-      { title: 'Hairy donut', year: 2024, image: 'donut' },
-      { title: 'Bubbles', image: 'bubbles' },
+      { title: 'Cocktail', image: 'glass' },
+      { title: 'AppsFlyer identity', image: 'appsflyer', href: 'https://www.behance.net/gallery/232850131/Appsflyer-brand-identity-AI' },
+      { title: 'Room', image: 'room', shape: 'big', href: 'https://www.behance.net/gallery/184521745/3D-isometric-room' },
+      { title: 'The Netherlands', image: 'netherlands', shape: 'wide', href: 'https://www.behance.net/gallery/187515981/The-Netherlands-poster' },
+      { title: 'Coins', image: 'coins', shape: 'wide' },
     ],
+  },
+
+  tools: {
+    title: 'How I work',
+    subtitle: 'From a first sketch to a live page',
+    items: [
+      { title: 'Design', text: 'Figma, Photoshop, Illustrator' },
+      { title: 'Build', text: 'Claude Code, Webflow, Framer, HTML and CSS' },
+      { title: 'Generate', text: 'Midjourney, Krea, Kling, Weave' },
+      { title: 'Model', text: 'Cinema 4D' },
+      { title: 'Animate', text: 'After Effects, Rive' },
+    ],
+    note: 'This site is built with Astro and Claude Code.',
+    noteLink: { label: 'See the source', href: 'https://github.com/anna-dsgn/anna-dsgn.github.io' },
   },
 
   facts: [

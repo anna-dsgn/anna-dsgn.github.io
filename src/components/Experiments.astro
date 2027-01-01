@@ -1,5 +1,7 @@
 ---
+// Мозаика во всю ширину экрана. Название появляется при наведении.
 import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
 const { items } = Astro.props;
 const images = import.meta.glob('../images/experiments/*', { eager: true, import: 'default' });
 const find = (n) => Object.entries(images).find(([p]) => p.includes(`/${n}.`))[1];
@@ -7,11 +9,13 @@ const find = (n) => Object.entries(images).find(([p]) => p.includes(`/${n}.`))[1
 <ul>
   {items.map((item) => {
     const Tag = item.href ? 'a' : 'div';
+    const half = item.shape === 'big' || item.shape === 'wide';
     return (
-      <li class:list={{ wide: item.wide }}>
-        <Tag href={item.href}>
-          <Image src={find(item.image)} alt="" widths={[480, 840, 1280]} sizes={item.wide ? '(max-width: 800px) 92vw, 840px' : '(max-width: 800px) 46vw, 410px'} quality={85} />
-          <p><span>{item.title}</span>{item.year && <small>{item.year}</small>}</p>
+      <li class={item.shape}>
+        <Tag class="tile" href={item.href} aria-label={item.href ? item.title : undefined}>
+          <Image src={find(item.image)} alt={item.title} widths={[480, 760, 1100, 1600]} sizes={half ? '(max-width: 800px) 94vw, 50vw' : '(max-width: 800px) 47vw, 33vw'} quality={86} />
+          <span class="title" aria-hidden="true">{item.title}</span>
+          {item.href && <Arrow />}
         </Tag>
       </li>
     );
@@ -19,22 +23,33 @@ const find = (n) => Object.entries(images).find(([p]) => p.includes(`/${n}.`))[1
 </ul>
 
 <style>
-  ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
-  li { min-width: 0; }
-  .wide { grid-column: span 2; }
-  a, div { display: flex; flex-direction: column; height: 100%; }
-  a { text-decoration: none; }
-  a span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
-  a:hover span { text-decoration-thickness: 2px; }
-  img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
-  .wide img { flex: 1; contain: size; aspect-ratio: auto; object-position: 50% 69%; }
-  p { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 0; }
-  small { font-size: inherit; color: var(--quiet); }
-  @media (max-width: 800px) {
-    ul { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
-    .wide img { flex: none; contain: none; aspect-ratio: 1.5; }
-    /* последняя картинка без пары занимает всю строку */
-    li:last-child:nth-child(even) { grid-column: span 2; }
-    li:last-child:nth-child(even) img { aspect-ratio: 1.5; }
+  ul {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(260px, 27.5vw, 520px); gap: 12px;
   }
+  li { grid-column: span 2; min-width: 0; }
+  .tall { grid-row: span 2; }
+  .wide { grid-column: span 3; }
+  .big { grid-column: span 3; grid-row: span 2; }
+  .tile { position: relative; display: block; height: 100%; border-radius: 20px; overflow: hidden; }
+  a:focus-visible { outline-offset: 2px; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms cubic-bezier(0.2, 1, 0.3, 1); }
+  .title {
+    position: absolute; left: 16px; bottom: 16px; padding: 8px 16px;
+    border-radius: 999px; background: var(--paper); color: var(--ink);
+    opacity: 0; transform: translateY(6px); transition: opacity 160ms, transform 240ms;
+  }
+  @media (hover: hover) {
+    .tile:hover img { transform: scale(1.025); }
+    .tile:hover .title, .tile:focus-visible .title { opacity: 1; transform: none; }
+  }
+  @media (max-width: 800px) {
+    ul { grid-template-columns: 1fr 1fr; grid-auto-rows: 46vw; gap: 8px; }
+    li { grid-column: span 1; }
+    .tall, .big { grid-column: span 2; grid-row: span 2; }
+    .wide { grid-column: span 2; grid-row: span 1; }
+    .wide { aspect-ratio: auto; }
+    .tile { border-radius: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { img, .title { transition: none; } .tile:hover img { transform: none; } }
 </style>
