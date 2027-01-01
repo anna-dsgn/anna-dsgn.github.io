@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PlayfulHeadline from '../components/PlayfulHeadline.astro';
+import { site } from '../site.js';
+---
+<Base title={site.title} description={site.description}>
+  <main>
+    <PlayfulHeadline text={site.headline} />
+    <footer>
+      <p class="bio">{site.bio}</p>
+      <p class="note">{site.note} <a href={site.noteLink.href}>{site.noteLink.label}</a></p>
+      <nav aria-label="Contact">
+        {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  main {
+    min-height: 100svh;
+    padding: var(--edge);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 72px;
+  }
+  footer {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 24px;
+    align-items: end;
+  }
+  p { margin: 0; text-wrap: pretty; }
+  .bio { grid-column: 1 / span 5; }
+  .note { grid-column: 7 / span 3; color: var(--quiet); }
+  .note a { color: var(--ink); }
+  nav { grid-column: 10 / -1; display: flex; gap: 20px; justify-content: flex-end; }
+  nav a { padding-block: 10px; margin-block: -10px; }
+  @media (max-width: 900px) {
+    footer { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+    .bio { max-width: 34em; }
+  }
+</style>

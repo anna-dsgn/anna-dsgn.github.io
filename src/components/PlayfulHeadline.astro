@@ -1,0 +1,149 @@
+---
+// Заголовок, в котором буквы под курсором превращаются в предметы.
+// Предметы берутся из папки src/objects: положи туда .svg, .png или .webp, и они появятся сами.
+const { text } = Astro.props;
+const files = import.meta.glob('../objects/*.{svg,png,webp}', {
+  eager: true, query: '?url', import: 'default',
+});
+const objects = Object.values(files);
+const words = text.split(' ');
+---
+<h1 aria-label={text} data-objects={JSON.stringify(objects)}>
+  {words.map((word) => (
+    <Fragment><span class="word" aria-hidden="true">{[...word].map((c) => <span class="ch"><span class="glyph">{c}</span></span>)}</span>{' '}</Fragment>
+  ))}
+</h1>
+
+<style>
+  h1 {
+    margin: 0;
+    font-size: clamp(44px, min(9vw, 15.5vh), 168px);
+    font-weight: 560;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+  }
+  h1 :global(.line) { display: block; white-space: nowrap; }
+  .word { display: inline-block; white-space: nowrap; }
+  .ch {
+    --size: 0.84em;
+    position: relative;
+    display: inline-block;
+    transition: width 420ms cubic-bezier(0.2, 1.25, 0.35, 1);
+  }
+  .glyph {
+    display: inline-block;
+    transition: opacity 140ms, transform 320ms cubic-bezier(0.2, 1, 0.3, 1);
+  }
+  .ch:global(.on) .glyph { opacity: 0; transform: scale(0.5); }
+  .ch :global(img) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--size);
+    height: var(--size);
+    max-width: none;
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+    object-fit: contain;
+    pointer-events: none;
+    opacity: 0;
+    transform: rotate(calc(var(--tilt) * -2.5)) scale(0.2);
+    transition: opacity 120ms, transform 300ms cubic-bezier(0.4, 0, 0.8, 0.4);
+  }
+  .ch:global(.on) :global(img) {
+    opacity: 1;
+    transform: rotate(var(--tilt)) scale(1);
+    transition: opacity 90ms, transform 520ms cubic-bezier(0.2, 1.6, 0.35, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ch, .glyph, .ch :global(img), .ch:global(.on) :global(img) { transition: none; }
+  }
+</style>
+
+<script>
+  const h1 = document.querySelector<HTMLElement>('h1[data-objects]')!;
+  const urls: string[] = JSON.parse(h1.dataset.objects!);
+  const letters = [...h1.querySelectorAll<HTMLElement>('.ch')];
+  const words = [...h1.querySelectorAll<HTMLElement>('.word')];
+  const HOLD = 650; // сколько миллисекунд предмет остаётся после курсора
+  const timers = new Map<HTMLElement, number>();
+  let next = 0;
+
+  urls.forEach((u) => { new Image().src = u; });
+
+  // Строки фиксируем, чтобы слова не прыгали, когда буква становится шире.
+  function layout() {
+    timers.forEach((t) => clearTimeout(t));
+    timers.clear();
+    letters.forEach((l) => { l.classList.remove('on'); l.style.width = ''; });
+    h1.style.paddingRight = '0.7em';
+    h1.replaceChildren(...words.flatMap((w) => [w, document.createTextNode(' ')]));
+    const rows: HTMLElement[][] = [];
+    let top = -Infinity;
+    for (const w of words) {
+      const y = w.offsetTop;
+      if (Math.abs(y - top) > 4) { rows.push([]); top = y; }
+      rows[rows.length - 1].push(w);
+    }
+    const widths = letters.map((l) => l.getBoundingClientRect().width);
+    letters.forEach((l, i) => { l.dataset.w = String(widths[i]); l.style.width = widths[i] + 'px'; });
+    h1.replaceChildren(...rows.map((row) => {
+      const line = document.createElement('span');
+      line.className = 'line';
+      line.append(...row.flatMap((w, i) => (i ? [document.createTextNode(' '), w] : [w])));
+      return line;
+    }));
+  }
+
+  function wake(l: HTMLElement) {
+    clearTimeout(timers.get(l));
+    if (!l.classList.contains('on')) {
+      let img = l.querySelector('img');
+      if (!img) { img = new Image(); img.alt = ''; l.append(img); }
+      img.src = urls[next++ % urls.length];
+      l.style.setProperty('--tilt', `${Math.round(Math.random() * 20 - 10)}deg`);
+      void img.offsetWidth;
+      const em = parseFloat(getComputedStyle(h1).fontSize);
+      l.style.width = Math.max(Number(l.dataset.w), em * 0.8) + 'px';
+      l.classList.add('on');
+    }
+    timers.set(l, window.setTimeout(() => sleep(l), HOLD));
+  }
+  function sleep(l: HTMLElement) {
+    l.classList.remove('on');
+    l.style.width = l.dataset.w + 'px';
+    timers.delete(l);
+  }
+
+  let held: HTMLElement | null = null;
+  function follow(e: PointerEvent) {
+    const l = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('.ch') ?? null;
+    if (l === held && l) { clearTimeout(timers.get(l)); return; }
+    if (held) timers.set(held, window.setTimeout(sleep, HOLD, held));
+    held = l;
+    if (l) { wake(l); clearTimeout(timers.get(l)); }
+  }
+  function release() {
+    if (held) timers.set(held, window.setTimeout(sleep, HOLD, held));
+    held = null;
+  }
+  h1.addEventListener('pointermove', follow);
+  h1.addEventListener('pointerdown', follow);
+  h1.addEventListener('pointerleave', release);
+  h1.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') release(); });
+  h1.addEventListener('pointercancel', release);
+
+  document.fonts.ready.then(() => {
+    layout();
+    const state = () => innerWidth + getComputedStyle(h1).fontSize;
+    let last = state();
+    addEventListener('resize', () => { if (state() !== last) { last = state(); held = null; layout(); } });
+    // Короткая подсказка при загрузке: по первому слову пробегает волна.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      letters.slice(0, words[0].children.length).forEach((l, i) => setTimeout(() => { if (!held) wake(l); }, 500 + i * 170));
+    }
+  });
+</script>
