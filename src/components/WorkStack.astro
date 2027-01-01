@@ -1,0 +1,60 @@
+---
+// Карточки прилипают при прокрутке и ложатся стопкой.
+// От каждой накрытой карточки остаётся полоска с названием, поэтому стопка читается как оглавление.
+import { Image } from 'astro:assets';
+const { items } = Astro.props;
+const images = import.meta.glob('../images/work/*', { eager: true, import: 'default' });
+const find = (n) => Object.entries(images).find(([p]) => p.includes(`/${n}.`))[1];
+---
+<ol style={`--count:${items.length}`}>
+  {items.map((item, i) => (
+    <li style={`--i:${i}`}>
+      <a href={item.href}>
+        <div class="text">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          <span class="more" aria-hidden="true">View project</span>
+        </div>
+        <Image src={find(item.image)} alt="" widths={[640, 960, 1280]} sizes="(max-width: 800px) 92vw, 840px" quality={85} loading={i ? 'lazy' : 'eager'} />
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    --tab: 64px;   /* высота полоски с названием */
+    --top: 16px;   /* отступ стопки от верха экрана */
+    --gap: 32px;
+    /* карточка вместе со стопкой всегда помещается в экран */
+    --card: clamp(360px, calc(100svh - var(--top) * 2 - var(--tab) * (var(--count) - 1)), 600px);
+    margin: 0; padding: 0; list-style: none;
+    display: grid; gap: var(--gap);
+  }
+  li { position: sticky; top: calc(var(--top) + var(--tab) * var(--i)); }
+  a {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 32px;
+    height: var(--card); padding: 8px;
+    background: var(--card-color); border-radius: 20px;
+    box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--line);
+    text-decoration: none; overflow: hidden;
+  }
+  .text { display: flex; flex-direction: column; padding: 10px 0 16px 16px; min-width: 0; }
+  h3 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 400; }
+  p { margin: 20px 0 0; max-width: 18em; color: var(--quiet); text-wrap: pretty; }
+  .more { margin-top: auto; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  a:hover .more { text-decoration-thickness: 2px; }
+  a:focus-visible { outline-offset: -4px; border-radius: 20px; }
+  img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 12px; }
+
+  @media (max-width: 800px) {
+    ol { --tab: 48px; --top: 8px; --gap: 16px; --card: 460px; }
+    a { display: flex; flex-direction: column; gap: 16px; }
+    .text { padding: 4px 8px 0; }
+    p { margin-top: 12px; }
+    .more { display: none; }
+    img { flex: 1; }
+  }
+  /* на низких экранах стопка не помещается, показываем обычный список */
+  @media (max-height: 560px), (max-width: 800px) and (max-height: 620px) { li { position: static; } }
+</style>
