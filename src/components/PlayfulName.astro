@@ -1,0 +1,76 @@
+---
+// Имя, в котором буква под курсором превращается в предмет. Одновременно виден только один.
+// Предметы берутся из папки src/objects: положи туда .svg, .png или .webp, и они появятся сами.
+const { text } = Astro.props;
+const files = import.meta.glob('../objects/*.{svg,png,webp}', {
+  eager: true, query: '?url', import: 'default',
+});
+---
+<span class="name" data-objects={JSON.stringify(Object.values(files))}>
+  <span class="sr">{text}</span>
+  <span aria-hidden="true">{[...text].map((c) => c === ' ' ? ' ' : <span class="ch"><span class="glyph">{c}</span></span>)}</span>
+</span>
+
+<style>
+  .name { display: block; width: fit-content; white-space: nowrap; cursor: default; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ch { position: relative; display: inline-block; transition: width 320ms cubic-bezier(0.2, 1, 0.3, 1); }
+  .glyph { display: inline-block; transition: opacity 120ms; }
+  .ch:global(.on) .glyph { opacity: 0; }
+  .ch :global(img) {
+    position: absolute; left: 50%; top: 50%;
+    width: 1em; height: 1em; max-width: none; margin: -0.5em 0 0 -0.5em;
+    pointer-events: none; opacity: 0; transform: rotate(-14deg) scale(0.4);
+    transition: opacity 120ms, transform 200ms;
+  }
+  .ch:global(.on) :global(img) {
+    opacity: 1; transform: none;
+    transition: opacity 90ms, transform 380ms cubic-bezier(0.2, 1.4, 0.35, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ch, .glyph, .ch :global(img), .ch:global(.on) :global(img) { transition: none; }
+  }
+</style>
+
+<script>
+  const name = document.querySelector<HTMLElement>('.name')!;
+  const urls: string[] = JSON.parse(name.dataset.objects!);
+  const letters = [...name.querySelectorAll<HTMLElement>('.ch')];
+  urls.forEach((u) => { new Image().src = u; });
+
+  document.fonts.ready.then(() => {
+    // Ширину храним в em, чтобы она не ломалась при смене размера окна.
+    const em = parseFloat(getComputedStyle(name).fontSize);
+    const rest = new Map(letters.map((l) => [l, l.getBoundingClientRect().width / em]));
+    letters.forEach((l) => { l.style.width = rest.get(l) + 'em'; });
+
+    let active: HTMLElement | null = null;
+    let next = 0;
+    let timer = 0;
+
+    function show(l: HTMLElement | null) {
+      clearTimeout(timer);
+      if (l === active) return;
+      if (active) {
+        active.classList.remove('on');
+        active.style.width = rest.get(active) + 'em';
+      }
+      active = l;
+      if (!l) return;
+      let img = l.querySelector('img');
+      if (!img) { img = new Image(); img.alt = ''; l.append(img); }
+      img.src = urls[next++ % urls.length];
+      void img.offsetWidth;
+      l.style.width = Math.max(rest.get(l)!, 1.02) + 'em';
+      l.classList.add('on');
+    }
+    const pick = (e: PointerEvent) => (e.target as HTMLElement).closest<HTMLElement>('.ch');
+
+    name.addEventListener('pointermove', (e) => { const l = pick(e); if (l) show(l); });
+    name.addEventListener('pointerdown', (e) => { const l = pick(e); if (l) show(l); });
+    name.addEventListener('pointerleave', (e) => {
+      clearTimeout(timer);
+      timer = window.setTimeout(show, e.pointerType === 'mouse' ? 250 : 900, null);
+    });
+  });
+</script>
