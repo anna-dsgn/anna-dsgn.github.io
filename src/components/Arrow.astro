@@ -1,0 +1,15 @@
+<span class="arrow" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
+</span>
+
+<style>
+  .arrow {
+    position: absolute; right: 16px; bottom: 16px;
+    display: grid; place-items: center; width: 48px; height: 48px;
+    border-radius: 50%; background: var(--ink); color: var(--paper);
+    transition: transform 240ms cubic-bezier(0.2, 1, 0.3, 1);
+  }
+  :global(a:hover) > .arrow, :global(a:hover .frame) > .arrow { transform: translateX(4px); }
+  @media (max-width: 800px) { .arrow { right: 12px; bottom: 12px; width: 40px; height: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
+</style>

@@ -1,90 +1,77 @@
 ---
 import Base from '../layouts/Base.astro';
-import PlayfulName from '../components/PlayfulName.astro';
+import Phrase from '../components/Phrase.astro';
 import Heading from '../components/Heading.astro';
 import WorkStack from '../components/WorkStack.astro';
 import Experiments from '../components/Experiments.astro';
+import Tools from '../components/Tools.astro';
 import { site } from '../site.js';
 ---
 <Base title={site.title} description={site.description}>
-  <div class="page">
-    <header>
-      <a class="home" href="/">{site.name}</a>
-      <nav aria-label="Contact">
-        {site.links.map((l) => <a class="quiet" href={l.href}>{l.label}</a>)}
-        <a class="button" href={site.email.href}>{site.email.label}</a>
-      </nav>
-    </header>
+  <header class="column">
+    <nav aria-label="Contact">
+      {site.links.map((l) => <a class="quiet" href={l.href}>{l.label}</a>)}
+      <a class="button" href={site.email.href}>{site.email.label}</a>
+    </nav>
+  </header>
 
-    <main>
-      <h1>
-        <PlayfulName text={site.name} />
-        <span class="role">{site.role}</span>
-      </h1>
+  <main>
+    <div class="column intro">
+      <Phrase name={site.name} phrase={site.phrase} />
+    </div>
 
-      <section class="block">
-        <Heading title={site.work.title} subtitle={site.work.subtitle} />
-        <WorkStack items={site.work.items} />
-      </section>
+    <section class="column">
+      <Heading title={site.work.title} />
+      <WorkStack items={site.work.items} />
+    </section>
 
-      <section class="block">
-        <Heading title={site.experiments.title} subtitle={site.experiments.subtitle} />
-        <Experiments items={site.experiments.items} />
-      </section>
+    <section>
+      <div class="column"><Heading title={site.experiments.title} subtitle={site.experiments.subtitle} /></div>
+      <div class="bleed"><Experiments items={site.experiments.items} /></div>
+    </section>
 
-      <div class="facts">
-        {site.facts.map((f) => (
-          <section class="fact">
-            <h2>{f.title}</h2>
-            <p>{f.text}</p>
-            {f.link && <a href={f.link.href}>{f.link.label}</a>}
-          </section>
-        ))}
-      </div>
-    </main>
-  </div>
+    <section class="column">
+      <Heading title={site.tools.title} subtitle={site.tools.subtitle} />
+      <Tools {...site.tools} />
+    </section>
+
+    <div class="column facts">
+      {site.facts.map((f) => (
+        <section>
+          <h2>{f.title}</h2>
+          <p>{f.text}</p>
+          {f.link && <a href={f.link.href}>{f.link.label}</a>}
+        </section>
+      ))}
+    </div>
+  </main>
 </Base>
 
 <style>
-  .page {
-    max-width: calc(var(--content) + var(--edge) * 2);
-    margin-inline: auto;
-    padding-inline: var(--edge);
-  }
-  header { display: flex; align-items: center; justify-content: space-between; height: 80px; }
-  .home { text-decoration: none; }
-  nav { display: flex; align-items: center; gap: 24px; }
+  .column { width: min(100% - var(--edge) * 2, var(--content)); margin-inline: auto; }
+  .bleed { padding-inline: 24px; }
+
+  nav { display: flex; align-items: center; gap: 24px; height: 80px; }
   .quiet { color: var(--quiet); text-decoration: none; }
   .quiet:hover { color: var(--ink); }
   .button {
-    padding: 8px 18px; border-radius: 999px;
+    margin-left: auto; padding: 8px 18px; border-radius: 999px;
     background: var(--ink); color: var(--paper); text-decoration: none;
   }
   .button:hover { background: #333333; }
 
-  main { display: flex; flex-direction: column; gap: 200px; }
-  h1 + .block { margin-top: -24px; }
-  h1 { margin: 96px 0 0; font-size: 36px; line-height: 45px; font-weight: 400; letter-spacing: -0.015em; }
-  .role { display: block; color: var(--soft); text-wrap: balance; }
+  main { display: flex; flex-direction: column; gap: 180px; padding-bottom: 80px; }
+  .intro { padding-top: 96px; }
 
-  .facts {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 32px; padding-bottom: 80px;
-  }
-  .fact h2 { margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 400; }
-  p { margin: 0; max-width: 20em; color: var(--quiet); text-wrap: pretty; }
-  .fact a { display: inline-block; margin-top: 12px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .facts h2 { margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 400; }
+  .facts p { margin: 0; max-width: 18em; color: var(--quiet); text-wrap: pretty; }
+  .facts a { display: inline-block; margin-top: 12px; }
 
   @media (max-width: 800px) {
-    main { gap: 128px; }
-    h1 + .block { margin-top: 0; }
-    h1 { margin-top: 64px; font-size: 30px; line-height: 38px; }
-    .facts { grid-template-columns: 1fr; gap: 48px; padding-bottom: 56px; }
-    p { max-width: 24em; }
-  }
-  @media (max-width: 480px) {
-    .home { display: none; }
-    nav { flex: 1; }
-    .button { margin-left: auto; }
+    main { gap: 120px; padding-bottom: 56px; }
+    .intro { padding-top: 56px; }
+    .bleed { padding-inline: 12px; }
+    .facts { grid-template-columns: 1fr; gap: 40px; }
   }
 </style>
