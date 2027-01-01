@@ -12,7 +12,7 @@ const image = new URL('/og.png', Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -31,6 +31,8 @@ const image = new URL('/og.png', Astro.site);
     --ink: #000000;
     --quiet: #6b6b6b; /* серый для мелкого текста */
     --soft: #8a8a8a; /* серый только для крупного */
+    --card-color: #f6f6f6;
+    --line: #e6e6e6;
     --content: 1280px;
     --edge: clamp(24px, 4.7vw, 48px);
     --font: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;

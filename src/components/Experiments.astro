@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+const { items } = Astro.props;
+const images = import.meta.glob('../images/experiments/*', { eager: true, import: 'default' });
+const find = (n) => Object.entries(images).find(([p]) => p.includes(`/${n}.`))[1];
+---
+<ul>
+  {items.map((item) => {
+    const Tag = item.href ? 'a' : 'div';
+    return (
+      <li class:list={{ wide: item.wide }}>
+        <Tag href={item.href}>
+          <Image src={find(item.image)} alt="" widths={[480, 840, 1280]} sizes={item.wide ? '(max-width: 800px) 92vw, 840px' : '(max-width: 800px) 46vw, 410px'} quality={85} />
+          <p><span>{item.title}</span>{item.year && <small>{item.year}</small>}</p>
+        </Tag>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+  li { min-width: 0; }
+  .wide { grid-column: span 2; }
+  a, div { display: flex; flex-direction: column; height: 100%; }
+  a { text-decoration: none; }
+  a span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  a:hover span { text-decoration-thickness: 2px; }
+  img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+  .wide img { flex: 1; contain: size; aspect-ratio: auto; object-position: 50% 69%; }
+  p { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 0; }
+  small { font-size: inherit; color: var(--quiet); }
+  @media (max-width: 800px) {
+    ul { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+    .wide img { flex: none; contain: none; aspect-ratio: 1.5; }
+    /* последняя картинка без пары занимает всю строку */
+    li:last-child:nth-child(even) { grid-column: span 2; }
+    li:last-child:nth-child(even) img { aspect-ratio: 1.5; }
+  }
+</style>
