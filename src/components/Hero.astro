@@ -1,10 +1,9 @@
 ---
-// Первый экран: имя, несколько слов о себе и кадр с небом. Небо меняется прямо из кода в карточке.
+// Первый экран: имя, несколько слов о себе и кадр с небом, которое можно переключать.
 // При наведении на имя (или по тапу) рядом появляется аватарка.
 import { Image } from 'astro:assets';
 import avatar from '../images/avatar.jpg';
 const { name, intro, sky } = Astro.props;
-const first = sky.skies[0].colors;
 ---
 <div class="hero">
   <div class="text">
@@ -12,20 +11,11 @@ const first = sky.skies[0].colors;
     <p>{intro.map((line) => <span>{line} </span>)}</p>
   </div>
 
-  <figure>
-    <div class="sky">
-      <div class="card">
-        <pre aria-hidden="true"><code>.sky {'{'}
-  background: linear-gradient(
-{first.map((c, i) => <Fragment>    <i style={`--c:var(--s${i + 1})`}></i><b>{c}</b>{['', ' 32%', ' 73%', ' 95%'][i]}{i < 3 ? ',' : ''}{'\n'}</Fragment>)}  );
-{'}'}</code></pre>
-        <div class="skies" role="group" aria-label="Sky">
-          {sky.skies.map((k, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-colors={k.colors.join(' ')}>{k.label}</button>)}
-        </div>
-      </div>
+  <div class="sky">
+    <div class="skies" role="group" aria-label="Sky">
+      {sky.map((k, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-colors={k.colors.join(' ')}>{k.label}</button>)}
     </div>
-    <figcaption>{sky.title}<span>/</span><span>{sky.text}</span></figcaption>
-  </figure>
+  </div>
 </div>
 
 <style>
@@ -46,24 +36,17 @@ const first = sky.skies[0].colors;
   }
   .name:hover img, .name.open img { opacity: 1; transform: none; transition: opacity 100ms, transform 460ms cubic-bezier(0.2, 1.5, 0.35, 1); }
 
-  figure { margin: 72px 0 0; animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 320ms backwards; }
   .sky {
-    height: clamp(330px, calc(100svh - 346px), 580px); padding: 24px; display: flex; align-items: flex-end; justify-content: flex-end; border-radius: 20px;
+    margin-top: 72px; animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 320ms backwards;
+    height: clamp(330px, calc(100svh - 318px), 600px); padding: 24px; display: flex; align-items: flex-end; justify-content: flex-end; border-radius: 20px;
     background: linear-gradient(180deg, var(--s1), var(--s2) 32%, var(--s3) 73%, var(--s4) 95%);
   }
-  .card { width: 320px; padding: 20px 16px 16px; color: #23242c; background: rgb(235 234 234 / 0.4); border: 0.5px solid #ffffff; border-radius: 16px; }
-  pre { margin: 0 0 20px 4px; font: 13px/23px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; overflow: hidden; }
-  code { font: inherit; }
-  i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; background: var(--c); box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2); }
-  b { font-weight: inherit; }
-  .skies { display: flex; gap: 4px; }
-  button { flex: 1; padding: 8px 0; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; transition: background 200ms; }
+  /* То же стекло, что и в меню */
+  .skies { display: flex; gap: 2px; padding: 4px; color: #23242c; background: rgb(235 234 234 / 0.4); border: 0.5px solid #ffffff; border-radius: 999px; }
+  button { padding: 8px 18px; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; transition: background 200ms; }
   button:hover { background: rgb(255 255 255 / 0.35); }
   button[aria-pressed='true'] { background: rgb(255 255 255 / 0.8); }
   button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  figcaption { margin-top: 14px; }
-  figcaption span { margin-left: 8px; color: var(--quiet); }
-  figcaption span:first-child { color: #b5b5b5; }
 
   /* На телефоне небо занимает весь первый экран и ниже плавно уходит в белый */
   @media (max-width: 800px) {
@@ -77,14 +60,10 @@ const first = sky.skies[0].colors;
     .text { grid-template-columns: 1fr; gap: 4px; }
     h1, p { font-size: 20px; line-height: 29px; font-weight: 500; }
     p span { display: inline; }
-    figure { margin: 0; }
-    .sky { height: auto; padding: 0; border-radius: 0; background: none; }
-    .card { width: 100%; }
-    figcaption { color: #23242c; }
-    figcaption span, figcaption span:first-child { color: rgb(35 36 44 / 0.75); }
+    .sky { height: auto; margin: 0; padding: 0; justify-content: flex-start; border-radius: 0; background: none; }
     .hero ::selection { background: rgb(255 255 255 / 0.3); }
   }
-  @media (prefers-reduced-motion: reduce) { h1, p, figure { animation: none; } .hero, .name img, .name:hover img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { h1, p, .sky { animation: none; } .hero, .name img, .name:hover img { transition: none; } }
 </style>
 
 <script>
@@ -98,15 +77,11 @@ const first = sky.skies[0].colors;
     timer = window.setTimeout(() => name.classList.remove('open'), 1800);
   });
 
-  // Три неба: цвета плавно перетекают, а в коде сразу стоят новые значения
+  // Три неба: цвета плавно перетекают друг в друга
   const sky = document.querySelector<HTMLElement>('.hero')!;
   const buttons = [...sky.querySelectorAll<HTMLButtonElement>('.skies button')];
-  const values = [...sky.querySelectorAll('pre b')];
   buttons.forEach((b) => b.addEventListener('click', () => {
-    b.dataset.colors!.split(' ').forEach((c, i) => {
-      sky.style.setProperty(`--s${i + 1}`, c);
-      values[i].textContent = c;
-    });
+    b.dataset.colors!.split(' ').forEach((c, i) => sky.style.setProperty(`--s${i + 1}`, c));
     buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   }));
 </script>
