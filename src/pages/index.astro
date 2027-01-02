@@ -1,57 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
+import Menu from '../components/Menu.astro';
 import Hero from '../components/Hero.astro';
 import Heading from '../components/Heading.astro';
 import WorkStack from '../components/WorkStack.astro';
 import Experiments from '../components/Experiments.astro';
 import Tools from '../components/Tools.astro';
+import Closing from '../components/Closing.astro';
 import { site } from '../site.js';
 ---
 <Base title={site.title} description={site.description}>
-  <Hero name={site.name} role={site.role} intro={site.intro} links={site.links} email={site.email} />
+  <Menu links={site.menu} email={site.email} />
+
+  <div class="page" id="top">
+  <Hero name={site.name} role={site.role} intro={site.intro} />
 
   <main>
-    <section class="column">
+    <section class="column" id="work">
       <Heading title={site.work.title} />
       <WorkStack items={site.work.items} />
     </section>
 
     <section>
       <div class="column"><Heading title={site.experiments.title} subtitle={site.experiments.subtitle} /></div>
-      <div class="bleed"><Experiments items={site.experiments.items} /></div>
+      <div class="bleed" data-grow><Experiments items={site.experiments.items} /></div>
     </section>
 
     <section class="column">
       <Heading title={site.tools.title} subtitle={site.tools.subtitle} />
       <Tools {...site.tools} />
     </section>
-
-    <div class="column facts">
-      {site.facts.map((f) => (
-        <section>
-          <h2>{f.title}</h2>
-          <p>{f.text}</p>
-          {f.link && <a href={f.link.href}>{f.link.label}</a>}
-        </section>
-      ))}
-    </div>
   </main>
+  <div id="about"></div>
+  </div>
+
+  <Closing contact={site.contact} facts={site.facts} links={site.links} />
 </Base>
 
 <style>
   .column { width: min(100% - var(--edge) * 2, var(--content)); margin-inline: auto; }
-  .bleed { padding-inline: 24px; }
+  /* Страница лежит поверх финала и в конце открывает его */
+  .page { position: relative; z-index: 1; isolation: isolate; background: var(--paper); }
+  #work { scroll-margin-top: 100px; }
+  .bleed { --from: 0.74; padding-inline: 24px; transform: scale(calc(var(--from) + (1 - var(--from)) * var(--in, 1))); transform-origin: 50% 0; }
 
-  main { display: flex; flex-direction: column; gap: 180px; padding: 40px 0 80px; }
-
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .facts h2 { margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 400; }
-  .facts p { margin: 0; max-width: 18em; color: var(--quiet); text-wrap: pretty; }
-  .facts a { display: inline-block; margin-top: 12px; }
+  main { display: flex; flex-direction: column; gap: 180px; padding: 40px 0 180px; }
 
   @media (max-width: 800px) {
-    main { gap: 120px; padding: 24px 0 56px; }
-    .bleed { padding-inline: 12px; }
-    .facts { grid-template-columns: 1fr; gap: 40px; }
+    main { gap: 120px; padding: 24px 0 120px; }
+    .bleed { --from: 0.88; padding-inline: 12px; }
   }
 </style>

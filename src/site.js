@@ -6,8 +6,14 @@ export const site = {
 
   // Имя стоит первым: при наведении на него появляется аватарка.
   name: 'Anna Kuzmina',
-  role: 'is a creative technologist',
+  role: 'is a creative technologist.',
   intro: 'I design digital products, model in 3D and build with AI.',
+
+  menu: [
+    { label: 'Work', href: '#work' },
+    { label: 'About me', href: '#about' },
+    { label: 'Resume', href: 'https://docs.google.com/document/d/1lcOKFo0PDwLjGtasAr1CClBFpIPAajvd/edit?usp=sharing' },
+  ],
 
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ana-kuzmina-ux/' },
@@ -35,12 +41,6 @@ export const site = {
         text: 'Ticket purchase flow for an airline. A personal redesign concept.',
         image: 'klm',
         href: 'https://ana-dsgn.framer.ai/airline',
-      },
-      {
-        title: 'Resourcia',
-        text: 'Website for a B2B software company.',
-        image: 'resourcia',
-        href: 'https://ana-dsgn.framer.ai/recourcify',
       },
     ],
   },
@@ -75,6 +75,11 @@ export const site = {
     noteLink: { label: 'See the source', href: 'https://github.com/anna-dsgn/anna-dsgn.github.io' },
   },
 
+  contact: {
+    text: 'The quickest way to reach me is email.',
+    link: { label: 'annakuzminadesign@gmail.com', href: 'mailto:annakuzminadesign@gmail.com' },
+  },
+
   facts: [
     {
       title: 'Now',
@@ -83,11 +88,6 @@ export const site = {
     {
       title: 'Before',
       text: 'Seven years in marketing at Air France KLM, then product design for retail, banking and AR.',
-    },
-    {
-      title: 'Contact',
-      text: 'The quickest way to reach me is email.',
-      link: { label: 'annakuzminadesign@gmail.com', href: 'mailto:annakuzminadesign@gmail.com' },
     },
   ],
 };

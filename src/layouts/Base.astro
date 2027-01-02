@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/inter-tight';
 const { title, description } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
@@ -22,6 +22,7 @@ const image = new URL('/og.png', Astro.site);
   </head>
   <body>
     <slot />
+    <script>import '../motion';</script>
   </body>
 </html>
 
@@ -35,7 +36,7 @@ const image = new URL('/og.png', Astro.site);
     --line: #e6e6e6;
     --content: 1000px;
     --edge: clamp(24px, 4.7vw, 48px);
-    --font: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+    --font: 'Inter Tight Variable', 'Helvetica Neue', Arial, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
   body {
@@ -46,10 +47,19 @@ const image = new URL('/og.png', Astro.site);
     color: var(--ink);
     font-family: var(--font);
     font-size: 16px;
+    font-weight: 450;
+    letter-spacing: 0.015em;
     line-height: 24px;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @keyframes appear { from { opacity: 0; filter: blur(14px); transform: translateY(10px); } }
+  .w {
+    --p: clamp(0, (var(--in, 1) - var(--i) * 0.6) / 0.4, 1);
+    display: inline-block; opacity: calc(0.1 + 0.9 * var(--p)); filter: blur(calc((1 - var(--p)) * 4px));
+  }
+  @media (prefers-reduced-motion: reduce) { .w { opacity: 1; filter: none; } }
   a {
     color: inherit;
     text-decoration-thickness: 1px;
