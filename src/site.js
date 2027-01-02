@@ -12,6 +12,13 @@ export const site = {
     'Now at OpusClip, previously at Air France KLM.',
   ],
 
+  // Небо на первом экране
+  sky: [
+    { label: 'Dawn', colors: ['#7787af', '#8ea2bf', '#cecdde', '#dad9e2'] },
+    { label: 'Day', colors: ['#4f86c6', '#7eabdb', '#bcd5ec', '#dce8f3'] },
+    { label: 'Dusk', colors: ['#3d4674', '#75699a', '#d3a3a5', '#ecd0c2'] },
+  ],
+
   menu: [
     { label: 'Work', href: '/#work' },
     { label: 'About me', href: '/about/' },
