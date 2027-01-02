@@ -10,7 +10,7 @@ const find = (n) => Object.entries(images).find(([p]) => p.includes(`/${n}.`))[1
 <ol>
   {items.map((item, i) => (
     <li style={`--i:${i}`}>
-      <a href={item.href} data-fly>
+      <a class="surface" href={item.href} data-fly>
         <div class="text">
           <h3>{item.title}</h3>
           <p>{item.text}</p>
@@ -34,9 +34,8 @@ const find = (n) => Object.entries(images).find(([p]) => p.includes(`/${n}.`))[1
   li { position: sticky; top: calc(var(--top) + var(--tab) * var(--i)); }
   a {
     display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-    height: var(--card); padding: 12px;
-    background: var(--card-color); border-radius: 20px;
-    box-shadow: 0 -10px 28px -14px rgb(61 70 116 / calc(var(--over, 0) * 0.16));
+    height: var(--card); padding: 10px;
+    box-shadow: var(--lift), 0 -10px 28px -14px rgb(61 70 116 / calc(var(--over, 0) * 0.16));
     text-decoration: none; transform-origin: 50% 0;
     transform: perspective(1014px) translate3d(0, calc((1 - var(--in, 1)) * 40px), calc((1 - var(--in, 1)) * -90px)) rotateX(calc((1 - var(--in, 1)) * 5deg)) scale(var(--scale, 1));
   }
@@ -44,7 +43,7 @@ const find = (n) => Object.entries(images).find(([p]) => p.includes(`/${n}.`))[1
   h3 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 400; letter-spacing: 0; }
   p { margin: 16px 0 0; max-width: 19em; color: var(--quiet); text-wrap: pretty; }
   .frame { position: relative; min-height: 0; }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
 
   @media (max-width: 800px) {
     ol { --tab: 52px; --top: 88px; --card: 440px; gap: 16px; }

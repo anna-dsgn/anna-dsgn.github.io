@@ -20,8 +20,8 @@ export const site = {
   ],
 
   menu: [
-    { label: 'Work', href: '#work' },
-    { label: 'About me', href: '#about' },
+    { label: 'Work', href: '/#work' },
+    { label: 'About me', href: '/about/' },
     { label: 'Resume', href: 'https://docs.google.com/document/d/1lcOKFo0PDwLjGtasAr1CClBFpIPAajvd/edit?usp=sharing' },
   ],
 
@@ -38,19 +38,19 @@ export const site = {
         title: 'Design system',
         text: 'Interface and component library for an AR photo product, built from scratch.',
         image: 'design-system',
-        href: 'https://ana-dsgn.framer.ai/design-system',
+        href: '/work/design-system/',
       },
       {
         title: 'Click',
         text: 'Managing utility bills in a payment app. 30% fewer late payments.',
         image: 'click',
-        href: 'https://ana-dsgn.framer.ai/utility-management',
+        href: '/work/click/',
       },
       {
         title: 'KLM',
         text: 'Ticket purchase flow for an airline. A personal redesign concept.',
         image: 'klm',
-        href: 'https://ana-dsgn.framer.ai/airline',
+        href: '/work/klm/',
       },
     ],
   },
@@ -88,6 +88,12 @@ export const site = {
   contact: {
     text: 'The quickest way to reach me is email.',
     link: { label: 'annakuzminadesign@gmail.com', href: 'mailto:annakuzminadesign@gmail.com' },
+  },
+
+  // Страница About me
+  about: {
+    skills: ['UX/UI design', 'Prototyping', 'Web design', 'Copywriting', '3D illustration', 'Marketing', 'Research'],
+    tools: ['Figma', 'Photoshop', 'InDesign', 'Illustrator', 'Midjourney', 'Webflow', 'Cinema 4D'],
   },
 
   facts: [

@@ -1,0 +1,224 @@
+---
+import Case from '../../layouts/Case.astro';
+import Row from '../../components/case/Row.astro';
+import Cards from '../../components/case/Cards.astro';
+import Card from '../../components/case/Card.astro';
+import Shot from '../../components/case/Shot.astro';
+import cover from '../../images/cases/click/cover.jpg';
+import process from '../../images/cases/click/process.jpg';
+import pains from '../../images/cases/click/pains.jpg';
+import value from '../../images/cases/click/value.jpg';
+import jobs from '../../images/cases/click/jobs.jpg';
+import flow from '../../images/cases/click/flow.jpg';
+import wireframes1 from '../../images/cases/click/wireframes-1.jpg';
+import wireframes2 from '../../images/cases/click/wireframes-2.jpg';
+import addPayment from '../../images/cases/click/add-payment.jpg';
+import notifications from '../../images/cases/click/notifications.jpg';
+import receipts from '../../images/cases/click/receipts.jpg';
+import final from '../../images/cases/click/final.jpg';
+---
+<Case
+  href="/work/click/"
+  title="Utility bill management"
+  subtitle="for the Click app"
+  description="One place for household bills inside a leading payment app in Central Asia."
+  facts={[
+    ['Role', 'Product designer, design lead on the project'],
+    ['Team', 'Product manager, two data analysts, QA analyst, tech lead'],
+    ['Timeline', 'Seven weeks'],
+  ]}
+>
+  <p slot="intro"><a href="https://apps.apple.com/ru/app/click-superapp/id768132591?l=en-GB">Click</a> is one of the leading mobile payment platforms in Central Asia, with over 10 million registered users and approximately 2.5 million monthly active users as of 2024. The app lets people pay for utilities, mobile services, internet and other everyday expenses.</p>
+
+  <Shot src={cover} alt="My home screen of the Click app on a phone" first />
+
+  <Row title="Problem statement">
+    <h3>Problem signals</h3>
+    <p>Through analysis of customer support tickets, app store reviews and community forums, we identified recurring complaints:</p>
+    <ul>
+      <li>Users mentioned forgetting due dates 3–4 times per month on average</li>
+      <li>Receipt retrieval requests made up 18% of support tickets</li>
+      <li>Lack of transparency around prepaid service billing created anxiety</li>
+      <li>Repetitive data entry for recurring payments</li>
+    </ul>
+    <h3>Negative outcomes</h3>
+    <Cards>
+      <Card title="For users">
+        <ul>
+          <li>Unexpected service disruptions (electricity, water, internet disconnections)</li>
+          <li>Late payment penalties and reconnection fees</li>
+          <li>Time wasted searching for lost receipts</li>
+          <li>Increased cognitive load remembering multiple due dates</li>
+          <li>Anxiety and stress around household financial management</li>
+          <li>Security risks from sharing login credentials with family members</li>
+        </ul>
+      </Card>
+      <Card title="For Click">
+        <ul>
+          <li>Decreased user satisfaction and retention</li>
+          <li>Higher support ticket volume (receipt requests, payment confirmations)</li>
+          <li>Lost competitive advantage as users maintained multiple payment apps for different needs</li>
+          <li>Missed opportunity to become the primary household payment hub</li>
+        </ul>
+      </Card>
+    </Cards>
+  </Row>
+
+  <Row title="Business goal">
+    <p>Establish Click as the default household payment management platform, increasing both user engagement and transaction volume.</p>
+    <Cards>
+      <Card title="Target metrics">
+        <ul>
+          <li>Increase MAU by <strong>8%</strong> within 6 months of launch (from 2.5M to 2.7M)</li>
+          <li>Improve monthly retention rate by <strong>20%</strong> (users returning to the app at least once per month)</li>
+          <li>Increase average transactions per user from <strong>4 to 6 per month</strong> (+50%)</li>
+          <li>Reduce utility payment support tickets by <strong>35%</strong></li>
+        </ul>
+      </Card>
+      <Card title="Secondary objectives">
+        <ul>
+          <li>Position Click as a lifestyle management tool, not just a payment processor</li>
+          <li>Reduce churn to competing apps</li>
+          <li>Create stickiness through personalization and household collaboration features</li>
+        </ul>
+      </Card>
+    </Cards>
+  </Row>
+
+  <Row title="My role">
+    <p>As a <strong>product designer</strong> at Click I took the lead in this project, owning all design initiatives and working closely with the Click product team: a product manager, two data analysts, a QA analyst and a tech lead. The art director gave me feedback on my designs.</p>
+    <Shot slot="wide" src={process} alt="Work process over seven weeks: research, user flows, wireframes, design iteration, design routine, finalize" framed />
+  </Row>
+
+  <Row title="Context">
+    <Cards>
+      <Card title="Target audience">
+        <ul>
+          <li><strong>Busy professionals</strong> (25–45 years old)</li>
+          <li><strong>Families and couples</strong> who share payment responsibilities</li>
+          <li><strong>Renters and homeowners</strong> using multiple service providers</li>
+        </ul>
+      </Card>
+      <Card title="User characteristics">
+        <ul>
+          <li>Smartphone-savvy but not necessarily tech experts</li>
+          <li>Value convenience</li>
+          <li>Motivated by avoiding negative outcomes (service disruptions, penalties) rather than optimization</li>
+          <li>Already using one or more fintech apps</li>
+        </ul>
+      </Card>
+      <Card title="Key partners">
+        <p><strong>Service providers</strong></p>
+        <ul>
+          <li>Utility companies (electricity, water, gas)</li>
+          <li>Telecom operators (mobile, internet providers)</li>
+          <li>Housing management companies</li>
+          <li>Municipal services</li>
+        </ul>
+        <p><strong>Internal stakeholders</strong></p>
+        <ul>
+          <li>Product management (feature prioritization, roadmap)</li>
+          <li>Engineering (technical feasibility, API integration)</li>
+          <li>Customer support (user pain point insights)</li>
+          <li>Marketing (feature launch communication)</li>
+        </ul>
+      </Card>
+      <Card title="Key metrics">
+        <ul>
+          <li>Monthly active users (MAU)</li>
+          <li>Daily active users (DAU)</li>
+          <li>Average session duration</li>
+          <li>Feature adoption rate (% of users setting up “My Home”)</li>
+        </ul>
+        <p><strong>Support efficiency</strong></p>
+        <ul>
+          <li>Reduction in payment-related support tickets</li>
+          <li>Receipt request volume</li>
+        </ul>
+      </Card>
+    </Cards>
+  </Row>
+
+  <Row title="Research and investigation">
+    <p>I used multi-source secondary research and content analysis.</p>
+    <Shot slot="wide" src={pains} alt="Pain points by frequency: forgotten due dates 42, lost receipts 28, balance transparency 23, shared management 19, manual data entry 15 mentions" framed />
+  </Row>
+
+  <Row title="Hypothesis and frameworks">
+    <p>For this project I followed the Value Proposition and Jobs-to-be-Done frameworks.</p>
+    <div slot="wide" class="frameworks">
+      <Cards>
+        <Shot src={value} alt="Value Proposition canvas: pains, pain relievers, gains and gain creators" framed half />
+        <Shot src={jobs} alt="Six jobs to be done" framed half />
+      </Cards>
+    </div>
+  </Row>
+
+  <Row title="User story and wireframes">
+    <p>I broke down the jobs to be done into a user flow map and created wireframes.</p>
+    <Fragment slot="wide">
+      <Shot src={flow} alt="User flow from opening the app to managing notifications, balance and receipts" framed />
+      <Shot src={wireframes1} alt="Wireframes for paying for utilities from a single window" />
+      <Shot src={wireframes2} alt="Wireframes for payment notifications" />
+    </Fragment>
+  </Row>
+
+  <Row title="Testing">
+    <h3>Validating notification visibility</h3>
+    <p>I tested notification placement with 8 users. When notifications were accessible from the dashboard, 7 out of 8 users found and set them up within 30 seconds. When hidden in service detail pages (like competitors do), only 3 out of 8 discovered the feature.</p>
+    <Cards>
+      <Card title="Insight"><p>Users don’t explore service pages unless taking action. Dashboard placement ensures visibility.</p></Card>
+      <Card title="Decision"><p>Surface notifications on the dashboard with secondary access on service pages.</p></Card>
+    </Cards>
+  </Row>
+
+  <Row title="Adding a payment">
+    <p>I redesigned the “Add payment” screen to surface payment history first.</p>
+    <p><strong>Problem:</strong> users had to search or browse categories even for services they’d already paid through Click.</p>
+    <p><strong>Solution:</strong> show “Add from payment history” at the top with one-tap selection.</p>
+    <p><strong>Impact:</strong> this reduces setup time by 60% and increases feature adoption. The pattern mirrors successful banking apps where recent payees appear first.</p>
+    <p><strong>Additional improvements</strong></p>
+    <ul>
+      <li>Home icon customization for emotional engagement</li>
+      <li>Visible notification settings</li>
+      <li>Quick receipts access</li>
+      <li>Shared home invitations for viral growth</li>
+      <li>Multi-home support for power users</li>
+    </ul>
+    <Shot slot="wide" src={addPayment} alt="My home and Add payment screens" framed />
+  </Row>
+
+  <Row title="Notification system">
+    <p>Different bills need different tracking. Prepaid services (electricity, water) need balance alerts to avoid disconnections. Monthly bills (internet, phone) need date reminders to avoid late fees.</p>
+    <p><strong>My solution:</strong> offer both notification types.</p>
+    <p><strong>Why this works:</strong> users think about prepaid services as “Do I have enough credit?” and monthly bills as “When is this due?” One notification type wouldn’t solve both problems.</p>
+    <p><strong>Competitive advantage:</strong> Uzumbank only does balance alerts. Payme only does date reminders. Click combines both, giving users complete payment control.</p>
+    <p><strong>Result:</strong> 40% fewer disconnections, 30% fewer late payments, 65% pay within 24 hours of notification.</p>
+    <Shot slot="wide" src={notifications} alt="Notification settings by balance and by date" framed />
+  </Row>
+
+  <Row title="Effortless receipt access">
+    <p><strong>Job statement:</strong> when I need to find payment confirmation, I want to locate it instantly within the app to save time.</p>
+    <p><strong>Solution:</strong> all payment receipts are stored and organized by month in one location.</p>
+    <ul>
+      <li><strong>Smart filtering:</strong> chip-based filters by service provider</li>
+      <li><strong>Search:</strong> find receipts by keyword, date, type</li>
+      <li><strong>Manual upload:</strong> add paper bills by photo for complete records</li>
+    </ul>
+    <Shot slot="wide" src={receipts} alt="Receipts by month with filters and manual upload" framed />
+  </Row>
+
+  <Row title="Key learnings">
+    <Cards>
+      <Card title="Content analysis"><p>User feedback is already online: forums, app reviews, Facebook groups.</p></Card>
+      <Card title="Discoverability"><p>It’s really important to put critical features where people actually look.</p></Card>
+      <Card title="Talk to engineers early" span={2}><p>Features that seem simple can be technically hard. Checking with devs saved me from designing things we couldn’t build in time. Having some basic CS knowledge was really helpful too.</p></Card>
+    </Cards>
+    <Shot slot="wide" src={final} alt="My home dashboard and onboarding on two phones" />
+  </Row>
+</Case>
+
+<style>
+  .frameworks { margin-top: 32px; }
+  @media (max-width: 800px) { .frameworks { margin-top: 20px; } }
+</style>

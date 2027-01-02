@@ -1,0 +1,80 @@
+---
+import Case from '../../layouts/Case.astro';
+import Row from '../../components/case/Row.astro';
+import Cards from '../../components/case/Cards.astro';
+import Shot from '../../components/case/Shot.astro';
+import cover from '../../images/cases/klm/cover.jpg';
+import flow from '../../images/cases/klm/flow.jpg';
+import wireframes from '../../images/cases/klm/wireframes.jpg';
+import home from '../../images/cases/klm/home.jpg';
+import screens from '../../images/cases/klm/screens.jpg';
+import planeWire from '../../images/cases/klm/plane-wire.jpg';
+import plane from '../../images/cases/klm/plane.jpg';
+import tower from '../../images/cases/klm/tower.jpg';
+import towerScene from '../../images/cases/klm/tower-scene.jpg';
+import style from '../../images/cases/klm/style.jpg';
+---
+<Case
+  href="/work/klm/"
+  title="KLM Royal Dutch Airlines"
+  subtitle="Redesign concept"
+  description="A personal redesign concept of an airline ticket purchase flow, with 3D illustrations."
+  facts={[
+    ['Type', 'Personal concept, not commissioned by KLM'],
+    ['Scope', 'Research, user flow, wireframes, UX, responsive UI, graphic design, 3D'],
+    ['Tools', 'Figma, Cinema 4D'],
+  ]}
+>
+  <Fragment slot="intro">
+    <p>As a former KLM employee with insider knowledge of the airline’s operations and customer pain points, I initiated this redesign project to modernize KLM’s digital presence. The current website, while functional, features a traditional and conservative design that’s become standard across the airline industry, but doesn’t have to be.</p>
+    <p>My main focus was the user interface, but I also enhanced the user experience, especially flight selection, and aimed to clarify every step of the booking process. All illustrations, including the plane model, were created by me in Cinema 4D.</p>
+  </Fragment>
+
+  <Shot src={cover} alt="KLM booking screen on a laptop next to a 3D Eiffel tower" first />
+
+  <Row title="Research">
+    <h3>Main takeaways</h3>
+    <ul>
+      <li>I analyzed 15 competitor websites and found that they all look almost identical. That is good: airlines use similar patterns, and it is crucial that users follow a pattern they already know.</li>
+      <li>Sometimes the booking process is overwhelming, with lots of information and offers. This causes stress for customers.</li>
+      <li>Many websites have an outdated look.</li>
+    </ul>
+  </Row>
+
+  <Row title="User flow">
+    <p>I concentrated on a linear flow for purchasing a ticket. My hypothesis is that the fewer steps there are in the booking process, the more users will complete the purchase.</p>
+    <Shot slot="wide" src={flow} alt="Booking scenario: home, ticket search, fare selection, passenger details, extra options, payment" framed />
+  </Row>
+
+  <Row title="Wireframes">
+    <p>The same linear flow, screen by screen.</p>
+    <Shot slot="wide" src={wireframes} alt="Wireframes of the booking flow" />
+  </Row>
+
+  <Row title="Design conception">
+    <p>Since this is my personal exploration, I decided to go for an experimental UI with a unique visual style. I wanted to help people who think that buying a ticket is overwhelming. And for those who are afraid of flying, the website should look reliable, calm and reassuring.</p>
+    <Shot slot="wide" src={home} alt="Home page with the question Where would you like to fly?" framed />
+  </Row>
+
+  <Row title="Final screens">
+    <p>Flight selection, fares, passenger details, extras and payment.</p>
+    <Shot slot="wide" src={screens} alt="Five final screens of the booking flow" framed />
+  </Row>
+
+  <Row title="Illustrations and experiments">
+    <p>I took creating the 3D illustrations as a personal challenge. I modelled a Boeing aircraft (it took several attempts to get it right), an Eiffel tower, and small items like a suitcase and an armchair.</p>
+    <Fragment slot="wide">
+      <div class="pair"><Shot src={planeWire} alt="Aircraft model in Cinema 4D" half /><Shot src={plane} alt="Rendered aircraft over clouds that spell Thanks" half /></div>
+      <div class="pair"><Shot src={tower} alt="Rendered Eiffel tower" half /><Shot src={towerScene} alt="Eiffel tower scene in Cinema 4D" half /></div>
+      <Shot src={style} alt="Typography and illustration style" />
+    </Fragment>
+  </Row>
+</Case>
+
+<style>
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .pair + .pair { margin-top: 16px; }
+  .pair :global(figure) { margin: 0; }
+  .pair :global(img) { height: 100%; aspect-ratio: 1.5; object-fit: cover; }
+  @media (max-width: 800px) { .pair { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; } .pair + .pair { margin-top: 12px; } }
+</style>

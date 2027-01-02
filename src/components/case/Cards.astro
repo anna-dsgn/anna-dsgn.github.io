@@ -1,0 +1,10 @@
+---
+// Ряд карточек. cols: сколько в ряд на компьютере
+const { cols = 2 } = Astro.props;
+---
+<div class="cards" style={`--cols:${cols}`}><slot /></div>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 16px; }
+  @media (max-width: 800px) { .cards { grid-template-columns: 1fr; gap: 12px; } }
+</style>

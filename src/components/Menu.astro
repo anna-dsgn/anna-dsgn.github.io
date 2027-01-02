@@ -6,7 +6,7 @@ const { links, email } = Astro.props;
 ---
 <header>
   <nav class="bar" aria-label="Main">
-    <a class="face" href="#top" aria-label="Back to top"><Image src={avatar} alt="" width={80} height={80} loading="eager" /></a>
+    <a class="face" href="/" aria-label="Home"><Image src={avatar} alt="" width={80} height={80} loading="eager" /></a>
     {links.map((l) => <a class="link" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}</a>)}
     <a class="link email" href={email.href}>{email.label}</a>
   </nav>
@@ -18,13 +18,13 @@ const { links, email } = Astro.props;
     animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 60ms backwards;
   }
   .bar { position: relative; display: flex; align-items: center; height: 56px; padding: 0 8px; color: #23242c; pointer-events: auto; }
-  /* Стекло с теми же значениями, что на Framer. Над тёмными картинками заливка плотнее, чтобы пункты читались */
+  /* Над тёмными картинками заливка плотнее, чтобы пункты читались */
   .bar::before {
     content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 30px;
-    background: rgb(235 234 234 / 0.4); -webkit-backdrop-filter: blur(17.5px); backdrop-filter: blur(17.5px);
-    border: 0.5px solid #ffffff; transition: background 300ms;
+    background: var(--glass); -webkit-backdrop-filter: blur(17.5px); backdrop-filter: blur(17.5px);
+    border: var(--rim); box-shadow: var(--lift); transition: background 300ms;
   }
-  .over::before { background: rgb(235 234 234 / 0.72); }
+  .over::before { background: var(--glass-dense); }
 
   a { text-decoration: none; }
   .face { position: relative; flex: none; width: 40px; height: 40px; margin-right: 8px; border-radius: 50%; }
