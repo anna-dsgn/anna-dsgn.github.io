@@ -7,7 +7,23 @@ export const site = {
   // Имя стоит первым: при наведении на него появляется аватарка.
   name: 'Anna Kuzmina',
   role: 'is a creative technologist.',
-  intro: 'I design digital products, model in 3D and build with AI.',
+  intro: 'One designer for the interface, the 3D and the code.',
+
+  // Три карточки на первом экране
+  cards: [
+    { title: 'Interface', text: 'KLM concept', image: 'interface', at: '0 0', href: '#work' },
+    { title: '3D', text: 'Cinema 4D', image: 'model', href: '#experiments' },
+  ],
+  code: {
+    title: 'Code',
+    text: 'This sky, live',
+    href: '#tools',
+    skies: [
+      { label: 'Dawn', colors: ['#7787af', '#8ea2bf', '#cecdde', '#dad9e2'] },
+      { label: 'Day', colors: ['#4f86c6', '#7eabdb', '#bcd5ec', '#dce8f3'] },
+      { label: 'Dusk', colors: ['#3d4674', '#75699a', '#d3a3a5', '#ecd0c2'] },
+    ],
+  },
 
   menu: [
     { label: 'Work', href: '#work' },

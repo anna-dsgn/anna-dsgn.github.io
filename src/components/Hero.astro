@@ -1,35 +1,72 @@
 ---
-// Первый экран: небо, которое уходит в белый на втором экране, имя и пара слов обо мне.
+// Первый экран: имя, УТП и три карточки, которые его доказывают. Последняя меняет небо прямо из кода.
 // При наведении на имя (или по тапу) сразу после него появляется аватарка.
 import { Image } from 'astro:assets';
 import avatar from '../images/avatar.jpg';
-const { name, role, intro } = Astro.props;
+const { name, role, intro, cards, code } = Astro.props;
 const nameWords = name.split(' ');
+const images = import.meta.glob('../images/hero/*', { eager: true, import: 'default' });
+const find = (n) => Object.entries(images).find(([p]) => p.includes(`/${n}.`))[1];
+const first = code.skies[0].colors;
 ---
-<div class="sky" aria-hidden="true"></div>
-<div class="hero">
-  <div class="text">
-    <h1 data-name={nameWords.length}>
-      {nameWords.map((w, i) => <Fragment><span class="word">{w}{i === nameWords.length - 1 && <span class="pop"><Image src={avatar} alt="" width={96} height={96} loading="eager" /></span>}</span>{' '}</Fragment>)}
-      {role.split(' ').map((w) => <Fragment><span class="word">{w}</span>{' '}</Fragment>)}
-    </h1>
-    <p>{intro}</p>
+<div class="first">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="hero">
+    <div class="text">
+      <h1 data-name={nameWords.length}>
+        {nameWords.map((w, i) => <Fragment><span class="word">{w}{i === nameWords.length - 1 && <span class="pop"><Image src={avatar} alt="" width={96} height={96} loading="eager" /></span>}</span>{' '}</Fragment>)}
+        {role.split(' ').map((w) => <Fragment><span class="word">{w}</span>{' '}</Fragment>)}
+      </h1>
+      <p>{intro}</p>
+    </div>
+
+    <ul class="cards">
+      {cards.map((c) => (
+        <li>
+          <a class="card" href={c.href}>
+            <span class="view" style={c.at && `--at:${c.at}`}><Image src={find(c.image)} alt="" widths={[360, 640, 960]} sizes="(max-width: 800px) 46vw, 320px" quality={88} loading="eager" /></span>
+            <span class="caption">{c.title}<span>{c.text}</span></span>
+          </a>
+        </li>
+      ))}
+      <li class="wide">
+        <div class="card">
+          <div class="view code">
+            <pre aria-hidden="true"><code>.sky {'{'}
+  background: linear-gradient(
+{first.map((c, i) => <Fragment>    <i style={`--c:var(--s${i + 1})`}></i><b>{c}</b>{['', ' 32%', ' 73%', ' 95%'][i]}{i < 3 ? ',' : ''}{'\n'}</Fragment>)}  );
+{'}'}</code></pre>
+            <div class="skies" role="group" aria-label="Sky">
+              {code.skies.map((k, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-colors={k.colors.join(' ')}>{k.label}</button>)}
+            </div>
+          </div>
+          <a class="caption" href={code.href}>{code.title}<span>{code.text}</span></a>
+        </div>
+      </li>
+    </ul>
   </div>
 </div>
 
 <style>
   /* Первый экран занимают четыре цвета неба, дальше они плавно уходят в белый */
+  @property --s1 { syntax: '<color>'; inherits: true; initial-value: #7787af; }
+  @property --s2 { syntax: '<color>'; inherits: true; initial-value: #8ea2bf; }
+  @property --s3 { syntax: '<color>'; inherits: true; initial-value: #cecdde; }
+  @property --s4 { syntax: '<color>'; inherits: true; initial-value: #dad9e2; }
+  .first { transition: --s1 1200ms, --s2 1200ms, --s3 1200ms, --s4 1200ms; }
   .sky {
     position: absolute; inset: 0 0 auto; z-index: -1; height: 175svh;
     background: linear-gradient(180deg,
-      #7787af 0, #8ea2bf 32svh, #cecdde 73svh, #dad9e2 95svh,
-      #e8e7ed 115svh, #f4f4f7 135svh, #fcfcfd 155svh, #ffffff 175svh);
+      var(--s1) 0, var(--s2) 32svh, var(--s3) 73svh, var(--s4) 95svh,
+      color-mix(in srgb, var(--s4), #ffffff 40%) 115svh, color-mix(in srgb, var(--s4), #ffffff 70%) 135svh,
+      color-mix(in srgb, var(--s4), #ffffff 92%) 155svh, #ffffff 175svh);
   }
   .hero {
-    width: min(100% - var(--edge) * 2, var(--content)); min-height: 100svh;
-    margin-inline: auto; color: #ffffff;
+    width: min(100% - var(--edge) * 2, var(--content)); min-height: 100svh; padding-bottom: 32px;
+    margin-inline: auto; color: #ffffff; display: flex; flex-direction: column; justify-content: center; gap: clamp(36px, 7svh, 72px);
   }
-  .text { padding-top: calc(80px + clamp(48px, 11svh, 104px)); }
+
+  .text { padding-top: 104px; }
   h1, p { margin: 0; font-size: 36px; line-height: 45px; font-weight: 400; letter-spacing: 0; text-wrap: balance; }
   h1, p { animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 140ms backwards; }
   p { animation-delay: 260ms; }
@@ -52,13 +89,49 @@ const nameWords = name.split(' ');
     opacity: 1; transform: none;
     transition: opacity 100ms, transform 460ms cubic-bezier(0.2, 1.5, 0.35, 1);
   }
+
+  /* Карточки из того же стекла, что и меню */
+  .cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; max-height: 450px; min-height: 340px; }
+  li { min-width: 0; animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 380ms backwards; }
+  li:nth-child(2) { animation-delay: 480ms; }
+  li:nth-child(3) { animation-delay: 580ms; }
+  .card {
+    height: 100%; padding: 8px; display: flex; flex-direction: column; color: #23242c; text-decoration: none;
+    background: rgb(235 234 234 / 0.4); border: 0.5px solid #ffffff; border-radius: 24px;
+  }
+  .view { position: relative; display: block; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; }
+  .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .caption { display: flex; justify-content: space-between; gap: 12px; padding: 14px 10px 8px; color: inherit; text-decoration: none; }
+  .caption span { text-align: right; color: rgb(35 36 44 / 0.72); }
+  .code { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 18px 16px 16px; background: rgb(255 255 255 / 0.55); }
+  pre { margin: 0; font: 14px/26px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; overflow: hidden; }
+  code { font: inherit; }
+  i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; background: var(--c); box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2); }
+  b { font-weight: inherit; }
+  .skies { display: flex; gap: 4px; }
+  button { flex: 1; padding: 8px 0; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; transition: background 200ms; }
+  button:hover { background: rgb(255 255 255 / 0.5); }
+  button[aria-pressed='true'] { background: #ffffff; }
+  .card a:focus-visible, a.card:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (hover: hover) { a.card:hover img { transform: scale(1.03); } }
+
   @media (max-width: 800px) {
+    pre { font-size: 13px; line-height: 23px; }
+    .hero { gap: 40px; padding-bottom: 24px; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 8px; max-height: none; flex: none; }
+    .wide { grid-column: span 2; }
+    .card { padding: 6px; border-radius: 20px; }
+    .view { border-radius: 14px; }
+    a.card .view { flex: none; aspect-ratio: 1; }
+    .caption { padding: 10px 8px 6px; }
+    a.card .caption { display: block; }
+    a.card .caption span { display: block; text-align: left; }
     h1, p { font-size: 30px; line-height: 38px; }
     h1 { --pop: 38px; }
     .pop { height: 38px; }
     .pop img { left: 7px; width: 34px; height: 34px; border-radius: 9px; }
   }
-  @media (prefers-reduced-motion: reduce) { h1, p { animation: none; } .pop, .pop img, .open .pop img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { h1, p, li { animation: none; } .first, .view img { transition: none; } .pop, .pop img, .open .pop img { transition: none; } }
 </style>
 
 <script>
@@ -101,4 +174,16 @@ const nameWords = name.split(' ');
     w.addEventListener('pointerenter', open);
     w.addEventListener('pointerleave', (e) => close(e.pointerType === 'mouse' ? 160 : 1600));
   });
+
+  // Три неба: цвета плавно перетекают, а в коде сразу стоят новые значения
+  const sky = document.querySelector<HTMLElement>('.first')!;
+  const buttons = [...sky.querySelectorAll<HTMLButtonElement>('.skies button')];
+  const values = [...sky.querySelectorAll('pre b')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    b.dataset.colors!.split(' ').forEach((c, i) => {
+      sky.style.setProperty(`--s${i + 1}`, c);
+      values[i].textContent = c;
+    });
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
 </script>
