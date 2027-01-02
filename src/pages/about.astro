@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import portrait from '../images/about/portrait.jpg';
+import klm from '../images/about/klm.jpg';
+import cs50 from '../images/about/cs50.jpg';
+import gift from '../images/about/gift.jpg';
+import { site } from '../site.js';
+const { skills, tools } = site.about;
+---
+<Page title="About me" description="Product designer with a background in aviation marketing, 3D and code.">
+  <div class="hello">
+    <Image class="portrait" src={portrait} alt="Anna in front of the Golden Gate Bridge" widths={[400, 800]} sizes="(max-width: 800px) 60vw, 280px" quality={90} loading="eager" />
+    <div>
+      <h1>Hi, I’m Anna<span>I design functional and visually sharp digital products</span></h1>
+      <p>I specialize in product design, UX and visual design, with a strong focus on 3D and AI tools.</p>
+    </div>
+  </div>
+
+  <h2 data-words>What I bring to the table</h2>
+  <div class="grid two">
+    <div class="surface prose card"><h3>Skills</h3><p>{skills.join(', ')}</p></div>
+    <div class="surface prose card"><h3>Tools</h3><p>{tools.join(', ')}</p></div>
+  </div>
+
+  <h2 data-words>My story, beyond design</h2>
+  <div class="grid">
+    <div class="surface prose card wide photo">
+      <div class="prose"><h3>Early career</h3><p>I’ve always been creative and attended art school, but I started my career in aviation marketing at Air France and KLM. It was exciting work, yet I was constantly drawn to design and inspired by the designers I worked with.</p></div>
+      <Image src={klm} alt="Anna in a KLM uniform in front of a plane" widths={[400, 800]} sizes="(max-width: 800px) 92vw, 260px" quality={90} />
+    </div>
+    <div class="surface prose card"><h3>Starting in design</h3><p>During Covid, when planes didn’t fly, I decided to switch my career to design. I’m largely self-taught, and working with mentors helped me develop as a designer.</p></div>
+    <div class="surface prose card cert"><h3>Going technical</h3><p>To better collaborate with devs, I set out to gain more CS knowledge.</p><Image src={cs50} alt="CS50 certificate from Harvard University" widths={[400, 800]} sizes="(max-width: 800px) 92vw, 280px" quality={90} /></div>
+    <Image class="render" src={gift} alt="3D render of a gift box with gummy bears" widths={[400, 800]} sizes="(max-width: 800px) 92vw, 330px" quality={90} />
+    <div class="surface prose card"><h3>A T-shaped approach</h3><p>Apart from being an expert in UX and product design, I believe it’s worth learning adjacent disciplines.</p><p>So I learned 3D modelling in Cinema 4D and am exploring interface animations in Rive.</p></div>
+  </div>
+</Page>
+
+<style>
+  .hello { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: end; animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards; }
+  .portrait { display: block; width: 100%; height: auto; border-radius: 28px; }
+  h1 { margin: 0; font-size: 36px; line-height: 45px; font-weight: 400; letter-spacing: 0; }
+  h1 span { display: block; color: var(--soft); text-wrap: balance; }
+  .hello p { margin: 24px 0 0; max-width: 32em; font-size: 17px; line-height: 26px; }
+  h2 { margin: 120px 0 32px; font-size: 36px; line-height: 45px; font-weight: 400; letter-spacing: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .two { grid-template-columns: repeat(2, 1fr); }
+  .card { padding: 24px 26px 28px; }
+  .wide { grid-column: span 2; }
+  .photo { display: grid; grid-template-columns: 1fr 260px; gap: 28px; padding: 10px 10px 10px 26px; }
+  .photo > .prose { padding: 14px 0 18px; }
+  .photo > * + * { margin-top: 0; }
+  .photo img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+  .cert { display: flex; flex-direction: column; }
+  .cert { gap: 0; }
+  .cert p { margin-bottom: 20px; }
+  .cert img { display: block; width: 100%; height: auto; margin-top: auto; border-radius: 12px; }
+  .render { display: block; width: 100%; height: 100%; min-height: 340px; object-fit: cover; border-radius: 28px; }
+  @media (max-width: 800px) {
+    .hello { grid-template-columns: 1fr; gap: 28px; }
+    .portrait { width: min(60vw, 280px); }
+    h1, h2 { font-size: 30px; line-height: 38px; }
+    h2 { margin: 72px 0 20px; }
+    .grid, .two { grid-template-columns: 1fr; gap: 12px; }
+    .wide { grid-column: auto; }
+    .card { padding: 20px 20px 24px; }
+    .photo { grid-template-columns: 1fr; gap: 0; padding: 8px 8px 8px; }
+    .photo > .prose { padding: 12px 12px 18px; }
+    .cert img { margin-top: 16px; }
+    .render { min-height: 0; aspect-ratio: 1.2; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hello { animation: none; } }
+</style>

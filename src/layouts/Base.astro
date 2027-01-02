@@ -32,7 +32,13 @@ const image = new URL('/og.png', Astro.site);
     --ink: #000000;
     --quiet: #6b6b6b; /* серый для мелкого текста */
     --soft: #8a8a8a; /* серый только для крупного */
-    --card-color: #fafafa;
+    /* Один стиль для меню, переключателя и карточек. На белом --glass и --surface выглядят одинаково */
+    --glass: rgb(232 235 245 / 0.4); /* прозрачное, для меню и переключателя */
+    --glass-dense: rgb(232 235 245 / 0.74); /* то же над тёмными картинками */
+    --surface: #f6f7fb; /* плотное, для карточек */
+    /* Кромка: не линия, а слабый свет сверху внутри плашки, и мягкая глубина под ней */
+    --rim: inset 0 0.5px 0 rgb(255 255 255 / 0.45), inset 0 0 0 0.5px rgb(255 255 255 / 0.14);
+    --lift: var(--rim), 0 10px 30px -14px rgb(45 54 96 / 0.16);
     --line: #e6e6e6;
     --content: 1000px;
     --edge: clamp(24px, 4.7vw, 48px);
@@ -60,6 +66,19 @@ const image = new URL('/og.png', Astro.site);
     display: inline-block; opacity: calc(0.1 + 0.9 * var(--p)); filter: blur(calc((1 - var(--p)) * 4px));
   }
   @media (prefers-reduced-motion: reduce) { .w { opacity: 1; filter: none; } }
+  /* Текст внутри кейсов и страницы About */
+  .prose > * { margin: 0; text-wrap: pretty; }
+  .prose > * + * { margin-top: 14px; }
+  .prose h3 { font-size: 20px; line-height: 28px; font-weight: 450; letter-spacing: 0; }
+  .prose h3 ~ h3 { margin-top: 32px; }
+  .prose ul { padding: 0; list-style: none; }
+  .prose li { position: relative; padding-left: 18px; }
+  .prose li + li { margin-top: 6px; }
+  .prose li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: #9aa6c6; }
+  .prose p, .prose li { color: #4b4d57; }
+  .prose strong { font-weight: 550; color: var(--ink); }
+  .prose code { padding: 1px 6px; border-radius: 6px; background: #e9ecf5; font: 13px/20px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
+  .surface { background: var(--surface); border-radius: 28px; box-shadow: var(--lift); }
   a {
     color: inherit;
     text-decoration-thickness: 1px;

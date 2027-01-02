@@ -1,0 +1,17 @@
+---
+// Картинка кейса. framed: в рамке из того же материала, что и карточки (для картинок на белом)
+import { Image } from 'astro:assets';
+const { src, alt, framed = false, half = false, first = false } = Astro.props;
+---
+<figure class:list={{ surface: framed, framed }}>
+  <Image src={src} alt={alt} widths={[640, 1000, 1500, src.width].filter((w, i, a) => w <= src.width && a.indexOf(w) === i)} sizes={half ? '(max-width: 800px) 92vw, 500px' : '(max-width: 800px) 92vw, 1000px'} quality={90} loading={first ? 'eager' : 'lazy'} />
+</figure>
+
+<style>
+  figure { margin: 32px 0 0; min-width: 0; }
+  img { display: block; width: 100%; height: auto; border-radius: 28px; }
+  .framed { padding: 9px; }
+  .framed img { border-radius: 19px; }
+  :global(.cards) > figure { margin: 0; align-self: start; }
+  @media (max-width: 800px) { figure { margin-top: 20px; } img { border-radius: 20px; } .framed { padding: 6px; border-radius: 22px; } .framed img { border-radius: 16px; } }
+</style>

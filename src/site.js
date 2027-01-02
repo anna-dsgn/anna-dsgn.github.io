@@ -6,12 +6,22 @@ export const site = {
 
   // Имя стоит первым: при наведении на него появляется аватарка.
   name: 'Anna Kuzmina',
-  role: 'is a creative technologist.',
-  intro: 'I design digital products, model in 3D and build with AI.',
+  intro: [
+    'I’m a product designer in San Francisco.',
+    'I model in 3D and build what I design.',
+    'Now at OpusClip, previously at Air France KLM.',
+  ],
+
+  // Небо на первом экране
+  sky: [
+    { label: 'Dawn', colors: ['#7787af', '#8ea2bf', '#cecdde', '#dad9e2'] },
+    { label: 'Day', colors: ['#4f86c6', '#7eabdb', '#bcd5ec', '#dce8f3'] },
+    { label: 'Dusk', colors: ['#3d4674', '#75699a', '#d3a3a5', '#ecd0c2'] },
+  ],
 
   menu: [
-    { label: 'Work', href: '#work' },
-    { label: 'About me', href: '#about' },
+    { label: 'Work', href: '/#work' },
+    { label: 'About me', href: '/about/' },
     { label: 'Resume', href: 'https://docs.google.com/document/d/1lcOKFo0PDwLjGtasAr1CClBFpIPAajvd/edit?usp=sharing' },
   ],
 
@@ -28,19 +38,19 @@ export const site = {
         title: 'Design system',
         text: 'Interface and component library for an AR photo product, built from scratch.',
         image: 'design-system',
-        href: 'https://ana-dsgn.framer.ai/design-system',
+        href: '/work/design-system/',
       },
       {
         title: 'Click',
         text: 'Managing utility bills in a payment app. 30% fewer late payments.',
         image: 'click',
-        href: 'https://ana-dsgn.framer.ai/utility-management',
+        href: '/work/click/',
       },
       {
         title: 'KLM',
         text: 'Ticket purchase flow for an airline. A personal redesign concept.',
         image: 'klm',
-        href: 'https://ana-dsgn.framer.ai/airline',
+        href: '/work/klm/',
       },
     ],
   },
@@ -78,6 +88,12 @@ export const site = {
   contact: {
     text: 'The quickest way to reach me is email.',
     link: { label: 'annakuzminadesign@gmail.com', href: 'mailto:annakuzminadesign@gmail.com' },
+  },
+
+  // Страница About me
+  about: {
+    skills: ['UX/UI design', 'Prototyping', 'Web design', 'Copywriting', '3D illustration', 'Marketing', 'Research'],
+    tools: ['Figma', 'Photoshop', 'InDesign', 'Illustrator', 'Midjourney', 'Webflow', 'Cinema 4D'],
   },
 
   facts: [

@@ -1,0 +1,44 @@
+---
+// Страница кейса: название, вступление, коротко о проекте и дальше разделы из <Row>, <Cards> и <Shot>
+import Page from './Page.astro';
+import { site } from '../site.js';
+const { title, subtitle, description, facts = [], href } = Astro.props;
+const items = site.work.items;
+const next = items[(items.findIndex((i) => i.href === href) + 1) % items.length];
+---
+<Page title={title} description={description}>
+  <p class="back"><a href="/#work">Back to work</a></p>
+  <h1>{title}<span>{subtitle}</span></h1>
+  <div class="lead">
+    <div class="intro"><slot name="intro" /></div>
+    {facts.length > 0 && <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+  </div>
+  <slot />
+  <p class="next">Next<a href={next.href}>{next.title}</a></p>
+</Page>
+
+<style>
+  .back { margin: 0 0 40px; }
+  .back a { color: var(--quiet); text-decoration: none; }
+  .back a:hover { color: var(--ink); }
+  h1 { margin: 0; font-size: 36px; line-height: 45px; font-weight: 400; letter-spacing: 0; text-wrap: balance; animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 100ms backwards; }
+  h1 span { display: block; color: var(--soft); }
+  .lead { display: grid; grid-template-columns: 3fr 2fr; gap: 64px; margin: 40px 0 64px; animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms backwards; }
+  .intro { font-size: 17px; line-height: 26px; }
+  .intro :global(p) { margin: 0; text-wrap: pretty; }
+  .intro :global(p + p) { margin-top: 14px; }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; }
+  dl div + div { margin-top: 4px; }
+  dt { color: var(--quiet); }
+  dd { margin: 0; }
+  .next { display: flex; gap: 24px; margin: 120px 0 0; font-size: 36px; line-height: 45px; letter-spacing: 0; font-weight: 400; color: var(--soft); }
+  .next a { color: var(--ink); text-decoration-thickness: 1px; }
+  @media (max-width: 800px) {
+    .back { margin-bottom: 28px; }
+    h1 { font-size: 30px; line-height: 38px; }
+    .lead { grid-template-columns: 1fr; gap: 32px; margin: 28px 0 40px; }
+    .next { margin-top: 80px; font-size: 30px; line-height: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) { h1, .lead { animation: none; } }
+</style>

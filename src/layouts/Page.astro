@@ -1,0 +1,19 @@
+---
+// Общая обёртка внутренних страниц: меню, белая страница поверх вечернего неба, финал
+import Base from './Base.astro';
+import Menu from '../components/Menu.astro';
+import Closing from '../components/Closing.astro';
+import { site } from '../site.js';
+const { title, description } = Astro.props;
+---
+<Base title={`${title}, Anna Kuzmina`} description={description}>
+  <Menu links={site.menu} email={site.email} />
+  <div class="page"><main><slot /></main></div>
+  <Closing contact={site.contact} facts={site.facts} links={site.links} />
+</Base>
+
+<style>
+  .page { position: relative; z-index: 1; isolation: isolate; background: var(--paper); }
+  main { width: min(100% - var(--edge) * 2, var(--content)); margin-inline: auto; padding: 128px 0 180px; }
+  @media (max-width: 800px) { main { padding: 112px 0 120px; } }
+</style>

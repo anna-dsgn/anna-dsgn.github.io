@@ -1,0 +1,103 @@
+---
+import Case from '../../layouts/Case.astro';
+import Row from '../../components/case/Row.astro';
+import Cards from '../../components/case/Cards.astro';
+import Card from '../../components/case/Card.astro';
+import Shot from '../../components/case/Shot.astro';
+import cover from '../../images/cases/design-system/cover.jpg';
+import components from '../../images/cases/design-system/components.jpg';
+import tokens from '../../images/cases/design-system/tokens.jpg';
+---
+<Case
+  href="/work/design-system/"
+  title="Building a scalable design system"
+  subtitle="for an AR photobook platform"
+  description="A component library and token system for a photo-to-AR product, built from scratch."
+  facts={[
+    ['Role', 'Product designer'],
+    ['Timeline', 'Several months, alongside UX'],
+    ['Team', 'Solo designer working with the dev team'],
+    ['Tools', 'Figma, Storybook (developer-led)'],
+  ]}
+>
+  <p slot="intro">A photo-to-AR photobook platform where users turn their photos into physical books with augmented reality features. As the product grew, inconsistent design was slowing us down and creating a messy user experience.</p>
+
+  <Shot src={cover} alt="Interface elements of the photobook platform as 3D blocks" first />
+
+  <Row title="The challenge">
+    <p>As we prepared to scale, design inconsistency was creating real issues:</p>
+    <ul>
+      <li>Multiple button styles with no clear standards</li>
+      <li>Inconsistent colors across light and dark modes</li>
+      <li>No spacing system, everything felt misaligned</li>
+      <li>Slow design-dev handoff without shared language</li>
+      <li>Legacy code making updates difficult</li>
+    </ul>
+    <p>For a product focused on being accessible and friendly (think Canva-like simplicity), visual inconsistency was breaking user trust.</p>
+  </Row>
+
+  <Row title="Process">
+    <Cards>
+      <Card title="Audit">
+        <p>I started with a full UI audit to find patterns and inconsistencies. Key discovery: our font (Poppins) didn’t support all the languages we needed. I chose <strong>Manrope</strong> as a replacement: similar roundish feel, better language support, readable at small sizes.</p>
+      </Card>
+      <Card title="Developer collaboration">
+        <p>Instead of designing in isolation, I brought developers in early to:</p>
+        <ul>
+          <li>Understand technical constraints and legacy code issues</li>
+          <li>Agree on naming conventions and what’s feasible to implement</li>
+          <li>Get their input on component structure for Storybook integration</li>
+        </ul>
+        <p>This meant the design system would actually get used, not just sit in Figma looking pretty.</p>
+      </Card>
+    </Cards>
+    <Shot slot="wide" src={components} alt="Component library: navigation, tooltips, inputs, toasts and button states" />
+  </Row>
+
+  <Row title="Design system architecture">
+    <h3>Token structure: primitives and semantic layers</h3>
+    <p>I built a two-tier system:</p>
+    <ul>
+      <li><strong>Primitive tokens:</strong> raw values like <code>primitives/cyan/400</code></li>
+      <li><strong>Semantic tokens:</strong> context-specific like <code>color/button/primary-default</code></li>
+    </ul>
+    <p>This structure gave us flexibility for dark mode and future theming without redesigning components.</p>
+    <Shot slot="wide" src={tokens} alt="Color tokens for light and dark modes" framed />
+  </Row>
+
+  <Row title="What the library covers">
+    <Cards>
+      <Card title="Component library">
+        <p><strong>Core elements</strong></p>
+        <ul>
+          <li>Buttons (with anatomy, sizes, states)</li>
+          <li>Form inputs, links, navigation</li>
+          <li>Cards and photo grids</li>
+        </ul>
+        <p><strong>Product-specific</strong></p>
+        <ul>
+          <li>Five customizable album mockup templates with realistic lighting</li>
+          <li>Photo grid system for batch uploads</li>
+          <li>AR mode toggle button</li>
+        </ul>
+      </Card>
+      <Card title="Handoff">
+        <p>Worked closely with the dev team throughout:</p>
+        <ul>
+          <li>Created detailed component specs for implementation</li>
+          <li>Used Figma Variables so our token names matched their code</li>
+          <li>Supported their Storybook integration</li>
+        </ul>
+      </Card>
+    </Cards>
+  </Row>
+
+  <Row title="Results">
+    <Cards>
+      <Card title="Improved consistency"><p>Users now experience a cohesive interface where everything behaves predictably.</p></Card>
+      <Card title="Faster development"><p>Devs can build new features using existing components instead of waiting for custom specs.</p></Card>
+      <Card title="Team knowledge"><p>The system became a teaching tool, helping everyone understand design principles.</p></Card>
+      <Card title="Ready to scale"><p>New features maintain consistency without complete redesigns.</p></Card>
+    </Cards>
+  </Row>
+</Case>

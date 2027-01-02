@@ -1,104 +1,87 @@
 ---
-// Первый экран: небо, которое уходит в белый на втором экране, имя и пара слов обо мне.
-// При наведении на имя (или по тапу) сразу после него появляется аватарка.
+// Первый экран: имя, несколько слов о себе и кадр с небом, которое можно переключать (на телефоне переключателя нет).
+// При наведении на имя (или по тапу) рядом появляется аватарка.
 import { Image } from 'astro:assets';
 import avatar from '../images/avatar.jpg';
-const { name, role, intro } = Astro.props;
-const nameWords = name.split(' ');
+const { name, intro, sky } = Astro.props;
 ---
-<div class="sky" aria-hidden="true"></div>
 <div class="hero">
   <div class="text">
-    <h1 data-name={nameWords.length}>
-      {nameWords.map((w, i) => <Fragment><span class="word">{w}{i === nameWords.length - 1 && <span class="pop"><Image src={avatar} alt="" width={96} height={96} loading="eager" /></span>}</span>{' '}</Fragment>)}
-      {role.split(' ').map((w) => <Fragment><span class="word">{w}</span>{' '}</Fragment>)}
-    </h1>
-    <p>{intro}</p>
+    <h1><span class="name">{name}<Image src={avatar} alt="" width={96} height={96} loading="eager" /></span></h1>
+    <p>{intro.map((line) => <span>{line} </span>)}</p>
+  </div>
+
+  <div class="sky">
+    <div class="skies" role="group" aria-label="Sky">
+      {sky.map((k, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-colors={k.colors.join(' ')}>{k.label}</button>)}
+    </div>
   </div>
 </div>
 
 <style>
-  /* Первый экран занимают четыре цвета неба, дальше они плавно уходят в белый */
+  @property --s1 { syntax: '<color>'; inherits: true; initial-value: #7787af; }
+  @property --s2 { syntax: '<color>'; inherits: true; initial-value: #8ea2bf; }
+  @property --s3 { syntax: '<color>'; inherits: true; initial-value: #cecdde; }
+  @property --s4 { syntax: '<color>'; inherits: true; initial-value: #dad9e2; }
+
+  .hero { width: min(100% - var(--edge) * 2, var(--content)); margin-inline: auto; padding-top: 128px; transition: --s1 1200ms, --s2 1200ms, --s3 1200ms, --s4 1200ms; }
+  .text { display: grid; grid-template-columns: 200px 1fr; }
+  h1, p { margin: 0; font-size: 17px; line-height: 26px; font-weight: 450; letter-spacing: 0.01em; animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 140ms backwards; }
+  p { animation-delay: 220ms; }
+  p span { display: block; }
+  .name { position: relative; display: inline-block; white-space: nowrap; cursor: default; }
+  .name img {
+    position: absolute; left: calc(100% + 10px); top: -7px; width: 40px; height: 40px; max-width: none; border-radius: 11px;
+    opacity: 0; transform: rotate(-16deg) scale(0.3); transform-origin: 0 60%; transition: opacity 140ms, transform 220ms; pointer-events: none;
+  }
+  .name:hover img, .name.open img { opacity: 1; transform: none; transition: opacity 100ms, transform 460ms cubic-bezier(0.2, 1.5, 0.35, 1); }
+
   .sky {
-    position: absolute; inset: 0 0 auto; z-index: -1; height: 175svh;
-    background: linear-gradient(180deg,
-      #7787af 0, #8ea2bf 32svh, #cecdde 73svh, #dad9e2 95svh,
-      #e8e7ed 115svh, #f4f4f7 135svh, #fcfcfd 155svh, #ffffff 175svh);
+    margin-top: 72px; animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 320ms backwards;
+    height: clamp(330px, calc(100svh - 318px), 600px); padding: 24px; display: flex; align-items: flex-end; justify-content: flex-end; border-radius: 28px;
+    background: linear-gradient(180deg, var(--s1), var(--s2) 32%, var(--s3) 73%, var(--s4) 95%);
   }
-  .hero {
-    width: min(100% - var(--edge) * 2, var(--content)); min-height: 100svh;
-    margin-inline: auto; color: #ffffff;
-  }
-  .text { padding-top: calc(80px + clamp(48px, 11svh, 104px)); }
-  h1, p { margin: 0; font-size: 36px; line-height: 45px; font-weight: 400; letter-spacing: 0; text-wrap: balance; }
-  h1, p { animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 140ms backwards; }
-  p { animation-delay: 260ms; }
-  h1 { --pop: 46px; }
-  h1 :global(.line) { display: block; white-space: nowrap; }
-  ::selection { background: rgb(255 255 255 / 0.3); }
-  .word { display: inline-block; }
-  .pop {
-    display: inline-block; position: relative; vertical-align: top;
-    width: 0; height: 45px;
-    transition: width 360ms cubic-bezier(0.2, 1, 0.3, 1);
-  }
-  .pop img {
-    position: absolute; left: 9px; top: 2px; width: 41px; height: 41px; max-width: none;
-    border-radius: 11px; opacity: 0; transform: rotate(-16deg) scale(0.3); transform-origin: 0 60%;
-    transition: opacity 140ms, transform 220ms;
-  }
-  .open .pop { width: calc(var(--pop) + 5px); }
-  .open .pop img {
-    opacity: 1; transform: none;
-    transition: opacity 100ms, transform 460ms cubic-bezier(0.2, 1.5, 0.35, 1);
-  }
+  /* То же стекло, что и в меню */
+  .skies { display: flex; gap: 2px; padding: 4px; color: #23242c; background: var(--glass); box-shadow: var(--lift); border-radius: 999px; }
+  button { padding: 8px 18px; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; transition: background 200ms; }
+  button:hover { background: rgb(255 255 255 / 0.35); }
+  button[aria-pressed='true'] { background: rgb(255 255 255 / 0.8); }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* На телефоне небо занимает весь первый экран и ниже плавно уходит в белый */
   @media (max-width: 800px) {
-    h1, p { font-size: 30px; line-height: 38px; }
-    h1 { --pop: 38px; }
-    .pop { height: 38px; }
-    .pop img { left: 7px; width: 34px; height: 34px; border-radius: 9px; }
+    .hero { min-height: 100svh; padding: 116px 0 24px; color: #ffffff; }
+    .hero::before {
+      content: ''; position: absolute; inset: 0 0 auto; z-index: -1; height: 150svh;
+      background: linear-gradient(180deg,
+        var(--s1) 0, var(--s2) 32svh, var(--s3) 73svh, var(--s4) 95svh,
+        color-mix(in srgb, var(--s4), #ffffff 45%) 115svh, color-mix(in srgb, var(--s4), #ffffff 82%) 133svh, #ffffff 150svh);
+    }
+    .text { grid-template-columns: 1fr; gap: 4px; }
+    h1, p { font-size: 20px; line-height: 29px; font-weight: 500; }
+    p span { display: inline; }
+    .sky { display: none; }
+    .hero ::selection { background: rgb(255 255 255 / 0.3); }
   }
-  @media (prefers-reduced-motion: reduce) { h1, p { animation: none; } .pop, .pop img, .open .pop img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { h1, p, .sky { animation: none; } .hero, .name img, .name:hover img { transition: none; } }
 </style>
 
 <script>
-  const h1 = document.querySelector('h1')!;
-  const tail = Number(h1.dataset.name);
-  const words = [...h1.querySelectorAll<HTMLElement>('.word')];
-
-  // Строки фиксируем заранее, чтобы фраза не перепрыгивала, когда появляется аватарка.
-  function layout() {
-    h1.classList.remove('open');
-    h1.replaceChildren(...words.flatMap((w) => [w, document.createTextNode(' ')]));
-    h1.style.paddingRight = getComputedStyle(h1).getPropertyValue('--pop');
-    const rows: HTMLElement[][] = [];
-    let top = -Infinity;
-    for (const w of words) {
-      if (Math.abs(w.offsetTop - top) > 8) { rows.push([]); top = w.offsetTop; }
-      rows[rows.length - 1].push(w);
-    }
-    h1.style.paddingRight = '';
-    h1.replaceChildren(...rows.map((row) => {
-      const line = document.createElement('span');
-      line.className = 'line';
-      row.forEach((w) => line.append(w, ' '));
-      return line;
-    }));
-  }
-
-  document.fonts.ready.then(() => {
-    layout();
-    let width = innerWidth;
-    addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; layout(); } });
-  });
-
-  const nameWords = words.slice(0, tail);
+  // На телефоне аватарка появляется по тапу
+  const name = document.querySelector('.hero .name')!;
   let timer = 0;
-  const open = () => { clearTimeout(timer); h1.classList.add('open'); };
-  const close = (delay: number) => { clearTimeout(timer); timer = window.setTimeout(() => h1.classList.remove('open'), delay); };
-  nameWords.forEach((w) => {
-    w.style.cursor = 'default';
-    w.addEventListener('pointerenter', open);
-    w.addEventListener('pointerleave', (e) => close(e.pointerType === 'mouse' ? 160 : 1600));
+  name.addEventListener('pointerdown', (e) => {
+    if ((e as PointerEvent).pointerType === 'mouse') return;
+    name.classList.add('open');
+    clearTimeout(timer);
+    timer = window.setTimeout(() => name.classList.remove('open'), 1800);
   });
+
+  // Три неба: цвета плавно перетекают друг в друга
+  const sky = document.querySelector<HTMLElement>('.hero')!;
+  const buttons = [...sky.querySelectorAll<HTMLButtonElement>('.skies button')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    b.dataset.colors!.split(' ').forEach((c, i) => sky.style.setProperty(`--s${i + 1}`, c));
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
 </script>

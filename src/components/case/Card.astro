@@ -1,0 +1,12 @@
+---
+const { title, span } = Astro.props;
+---
+<div class="surface prose" style={span && `--span:${span}`}>
+  {title && <h3>{title}</h3>}
+  <slot />
+</div>
+
+<style>
+  div { grid-column: span var(--span, 1); padding: 24px 26px 28px; min-width: 0; }
+  @media (max-width: 800px) { div { grid-column: auto; padding: 20px 20px 24px; } }
+</style>
