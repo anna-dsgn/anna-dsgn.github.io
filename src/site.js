@@ -6,7 +6,7 @@ export const site = {
 
   // Имя стоит первым: при наведении на него появляется аватарка.
   name: 'Anna Kuzmina',
-  role: 'is a creative technologist',
+  role: 'is a creative technologist.',
   intro: 'I design digital products, model in 3D and build with AI.',
 
   links: [

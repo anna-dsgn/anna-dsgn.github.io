@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/inter-tight';
 const { title, description } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
@@ -35,7 +35,7 @@ const image = new URL('/og.png', Astro.site);
     --line: #e6e6e6;
     --content: 1000px;
     --edge: clamp(24px, 4.7vw, 48px);
-    --font: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+    --font: 'Inter Tight Variable', 'Helvetica Neue', Arial, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
   body {
@@ -46,6 +46,8 @@ const image = new URL('/og.png', Astro.site);
     color: var(--ink);
     font-family: var(--font);
     font-size: 16px;
+    font-weight: 450;
+    letter-spacing: 0.015em;
     line-height: 24px;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
