@@ -36,8 +36,9 @@ const image = new URL('/og.png', Astro.site);
     --glass: rgb(232 235 245 / 0.4); /* прозрачное, для меню и переключателя */
     --glass-dense: rgb(232 235 245 / 0.74); /* то же над тёмными картинками */
     --surface: #f6f7fb; /* плотное, для карточек */
-    --rim: 1px solid #ffffff;
-    --lift: 0 0 0 0.5px rgb(61 70 116 / 0.07), 0 1px 3px rgb(61 70 116 / 0.05);
+    /* Кромка: не линия, а слабый свет сверху внутри плашки, и мягкая глубина под ней */
+    --rim: inset 0 0.5px 0 rgb(255 255 255 / 0.45), inset 0 0 0 0.5px rgb(255 255 255 / 0.14);
+    --lift: var(--rim), 0 10px 30px -14px rgb(45 54 96 / 0.16);
     --line: #e6e6e6;
     --content: 1000px;
     --edge: clamp(24px, 4.7vw, 48px);
@@ -77,7 +78,7 @@ const image = new URL('/og.png', Astro.site);
   .prose p, .prose li { color: #4b4d57; }
   .prose strong { font-weight: 550; color: var(--ink); }
   .prose code { padding: 1px 6px; border-radius: 6px; background: #e9ecf5; font: 13px/20px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
-  .surface { background: var(--surface); border: var(--rim); border-radius: 28px; box-shadow: var(--lift); }
+  .surface { background: var(--surface); border-radius: 28px; box-shadow: var(--lift); }
   a {
     color: inherit;
     text-decoration-thickness: 1px;

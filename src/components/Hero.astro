@@ -42,7 +42,7 @@ const { name, intro, sky } = Astro.props;
     background: linear-gradient(180deg, var(--s1), var(--s2) 32%, var(--s3) 73%, var(--s4) 95%);
   }
   /* То же стекло, что и в меню */
-  .skies { display: flex; gap: 2px; padding: 4px; color: #23242c; background: var(--glass); border: var(--rim); box-shadow: var(--lift); border-radius: 999px; }
+  .skies { display: flex; gap: 2px; padding: 4px; color: #23242c; background: var(--glass); box-shadow: var(--lift); border-radius: 999px; }
   button { padding: 8px 18px; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; transition: background 200ms; }
   button:hover { background: rgb(255 255 255 / 0.35); }
   button[aria-pressed='true'] { background: rgb(255 255 255 / 0.8); }

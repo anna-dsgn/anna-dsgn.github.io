@@ -22,7 +22,7 @@ const { links, email } = Astro.props;
   .bar::before {
     content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 30px;
     background: var(--glass); -webkit-backdrop-filter: blur(17.5px); backdrop-filter: blur(17.5px);
-    border: var(--rim); box-shadow: var(--lift); transition: background 300ms;
+    box-shadow: var(--lift); transition: background 300ms;
   }
   .over::before { background: var(--glass-dense); }
 
