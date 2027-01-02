@@ -24,7 +24,7 @@ const { links, email } = Astro.props;
     animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 60ms backwards;
   }
   .bar {
-    position: relative; display: flex; align-items: center; height: 56px; color: #ffffff; pointer-events: auto;
+    position: relative; display: flex; align-items: center; height: 56px; color: var(--ink); pointer-events: auto;
     width: min(100vw - var(--edge) * 2, var(--content));
     transition: width var(--move), transform var(--move), color 300ms;
   }
@@ -48,25 +48,24 @@ const { links, email } = Astro.props;
   .links a { position: relative; padding: 8px 14px; white-space: nowrap; transition: color 140ms; }
   .pill {
     position: absolute; left: 0; top: 0; height: 100%; width: var(--w, 0); transform: translateX(var(--x, 0));
-    border-radius: 999px; background: rgb(255 255 255 / 0.2); opacity: 0;
+    border-radius: 999px; background: rgb(0 0 0 / 0.05); opacity: 0;
     transition: transform 260ms cubic-bezier(0.2, 1.2, 0.35, 1), width 260ms cubic-bezier(0.2, 1, 0.3, 1), opacity 160ms, background 300ms;
   }
   .lit .pill { opacity: 1; }
   .button {
-    margin-left: auto; padding: 8px 18px; border-radius: 999px; white-space: nowrap; background: #ffffff; color: var(--ink);
+    margin: 0 -14px 0 auto; padding: 8px 14px; border-radius: 999px; white-space: nowrap;
     transition: background 300ms, color 300ms;
   }
-  .button:hover { background: #eeeef4; }
+  .button:hover { background: rgb(0 0 0 / 0.05); }
 
   .small { width: var(--small); transform: translateY(8px); color: #23242c; }
   .small::before { opacity: 1; }
   .small .face { width: 40px; margin-left: 8px; opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .small .links { margin-left: 8px; }
   .small .pill { background: rgb(255 255 255 / 0.4); }
-  .small .button { background: transparent; color: inherit; padding-inline: 14px; margin-right: 8px; }
+  .small .button { margin-right: 8px; }
   .small .button:hover { background: rgb(255 255 255 / 0.4); }
   .still, .still * , .still::before { transition: none !important; }
-  .bar:not(.small) a:focus-visible { outline-color: #ffffff; }
 
   @media (max-width: 600px) {
     .links { margin-left: -10px; }

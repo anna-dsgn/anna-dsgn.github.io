@@ -13,7 +13,7 @@ import { site } from '../site.js';
   <Menu links={site.menu} email={site.email} />
 
   <div class="page" id="top">
-  <Hero name={site.name} role={site.role} intro={site.intro} cards={site.cards} code={site.code} />
+  <Hero name={site.name} intro={site.intro} sky={site.sky} />
 
   <main>
     <section class="column" id="work">
@@ -44,10 +44,10 @@ import { site } from '../site.js';
   section { scroll-margin-top: 100px; }
   .bleed { --from: 0.74; padding-inline: 24px; transform: scale(calc(var(--from) + (1 - var(--from)) * var(--in, 1))); transform-origin: 50% 0; }
 
-  main { display: flex; flex-direction: column; gap: 180px; padding: 40px 0 180px; }
+  main { display: flex; flex-direction: column; gap: 180px; padding: 140px 0 180px; }
 
   @media (max-width: 800px) {
-    main { gap: 120px; padding: 24px 0 120px; }
+    main { gap: 120px; padding: 96px 0 120px; }
     .bleed { --from: 0.88; padding-inline: 12px; }
   }
 </style>
