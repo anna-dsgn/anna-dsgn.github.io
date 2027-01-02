@@ -6,7 +6,8 @@ export const site = {
 
   // Имя стоит первым: при наведении на него появляется аватарка.
   name: 'Anna Kuzmina',
-  phrase: 'designs, builds and visualizes digital products, and models the odd airplane in 3D.',
+  role: 'is a creative technologist',
+  intro: 'I design digital products, model in 3D and build with AI.',
 
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ana-kuzmina-ux/' },

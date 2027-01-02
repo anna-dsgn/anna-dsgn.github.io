@@ -39,6 +39,8 @@ const image = new URL('/og.png', Astro.site);
   }
   *, *::before, *::after { box-sizing: border-box; }
   body {
+    position: relative;
+    isolation: isolate;
     margin: 0;
     background: var(--paper);
     color: var(--ink);
