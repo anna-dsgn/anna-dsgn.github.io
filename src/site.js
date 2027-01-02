@@ -9,6 +9,12 @@ export const site = {
   role: 'is a creative technologist.',
   intro: 'I design digital products, model in 3D and build with AI.',
 
+  menu: [
+    { label: 'Work', href: '#work' },
+    { label: 'About me', href: '#about' },
+    { label: 'Resume', href: 'https://docs.google.com/document/d/1lcOKFo0PDwLjGtasAr1CClBFpIPAajvd/edit?usp=sharing' },
+  ],
+
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ana-kuzmina-ux/' },
     { label: 'GitHub', href: 'https://github.com/anna-dsgn' },
@@ -69,6 +75,11 @@ export const site = {
     noteLink: { label: 'See the source', href: 'https://github.com/anna-dsgn/anna-dsgn.github.io' },
   },
 
+  contact: {
+    text: 'The quickest way to reach me is email.',
+    link: { label: 'annakuzminadesign@gmail.com', href: 'mailto:annakuzminadesign@gmail.com' },
+  },
+
   facts: [
     {
       title: 'Now',
@@ -77,11 +88,6 @@ export const site = {
     {
       title: 'Before',
       text: 'Seven years in marketing at Air France KLM, then product design for retail, banking and AR.',
-    },
-    {
-      title: 'Contact',
-      text: 'The quickest way to reach me is email.',
-      link: { label: 'annakuzminadesign@gmail.com', href: 'mailto:annakuzminadesign@gmail.com' },
     },
   ],
 };

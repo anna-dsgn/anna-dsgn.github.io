@@ -3,17 +3,11 @@
 // При наведении на имя (или по тапу) сразу после него появляется аватарка.
 import { Image } from 'astro:assets';
 import avatar from '../images/avatar.jpg';
-const { name, role, intro, links, email } = Astro.props;
+const { name, role, intro } = Astro.props;
 const nameWords = name.split(' ');
 ---
 <div class="sky" aria-hidden="true"></div>
 <div class="hero">
-  <header>
-    <nav aria-label="Contact">
-      {links.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
-      <a class="button" href={email.href}>{email.label}</a>
-    </nav>
-  </header>
   <div class="text">
     <h1 data-name={nameWords.length}>
       {nameWords.map((w, i) => <Fragment><span class="word">{w}{i === nameWords.length - 1 && <span class="pop"><Image src={avatar} alt="" width={96} height={96} loading="eager" /></span>}</span>{' '}</Fragment>)}
@@ -35,15 +29,10 @@ const nameWords = name.split(' ');
     width: min(100% - var(--edge) * 2, var(--content)); min-height: 100svh;
     margin-inline: auto; color: #ffffff;
   }
-  nav { display: flex; align-items: center; gap: 24px; height: 80px; }
-  .link { text-decoration: none; }
-  .link:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-  .button { margin-left: auto; padding: 8px 18px; border-radius: 999px; background: #ffffff; color: var(--ink); text-decoration: none; }
-  .button:hover { background: #eeeef4; }
-  a:focus-visible { outline-color: #ffffff; }
-
-  .text { padding-top: clamp(48px, 11svh, 104px); }
+  .text { padding-top: calc(80px + clamp(48px, 11svh, 104px)); }
   h1, p { margin: 0; font-size: 36px; line-height: 45px; font-weight: 400; letter-spacing: 0; text-wrap: balance; }
+  h1, p { animation: appear 1700ms cubic-bezier(0.22, 1, 0.36, 1) 140ms backwards; }
+  p { animation-delay: 260ms; }
   h1 { --pop: 46px; }
   h1 :global(.line) { display: block; white-space: nowrap; }
   ::selection { background: rgb(255 255 255 / 0.3); }
@@ -69,7 +58,7 @@ const nameWords = name.split(' ');
     .pop { height: 38px; }
     .pop img { left: 7px; width: 34px; height: 34px; border-radius: 9px; }
   }
-  @media (prefers-reduced-motion: reduce) { .pop, .pop img, .open .pop img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { h1, p { animation: none; } .pop, .pop img, .open .pop img { transition: none; } }
 </style>
 
 <script>

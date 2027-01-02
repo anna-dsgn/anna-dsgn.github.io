@@ -22,6 +22,7 @@ const image = new URL('/og.png', Astro.site);
   </head>
   <body>
     <slot />
+    <script>import '../motion';</script>
   </body>
 </html>
 
@@ -52,6 +53,13 @@ const image = new URL('/og.png', Astro.site);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @keyframes appear { from { opacity: 0; filter: blur(14px); transform: translateY(10px); } }
+  .w {
+    --p: clamp(0, (var(--in, 1) - var(--i) * 0.6) / 0.4, 1);
+    display: inline-block; opacity: calc(0.1 + 0.9 * var(--p)); filter: blur(calc((1 - var(--p)) * 4px));
+  }
+  @media (prefers-reduced-motion: reduce) { .w { opacity: 1; filter: none; } }
   a {
     color: inherit;
     text-decoration-thickness: 1px;
