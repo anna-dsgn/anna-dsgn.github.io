@@ -36,12 +36,6 @@ export const site = {
         image: 'klm',
         href: 'https://ana-dsgn.framer.ai/airline',
       },
-      {
-        title: 'Resourcia',
-        text: 'Website for a B2B software company.',
-        image: 'resourcia',
-        href: 'https://ana-dsgn.framer.ai/recourcify',
-      },
     ],
   },
 
